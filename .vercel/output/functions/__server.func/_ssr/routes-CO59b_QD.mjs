@@ -1,15 +1,15 @@
 import { r as __toESM } from "../_runtime.mjs";
 import { Gt as require_react, y as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
-import { a as Pause, c as Check, i as Shovel, l as BookOpen, o as Lock, r as Sun, s as Heart, t as Volume2 } from "../_libs/lucide-react.mjs";
+import { a as Pause, c as BookOpen, i as Shovel, o as Lock, r as Sun, s as Heart, t as Volume2 } from "../_libs/lucide-react.mjs";
 import { n as TSS_SERVER_FUNCTION, r as getServerFnById, t as createServerFn } from "./ssr.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/routes-Fs_jqvVj.js
+// node_modules/.nitro/vite/services/ssr/assets/routes-CO59b_QD.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var KEY$1 = "ciya-locale";
 var zh = {
 	appTitle: "词芽草坪",
 	book: "人教版 · 七年级下册",
-	tagline: "五行草坪，五种词芽。墨虫从右边来。阳光只从答题、朗读和填空来。",
+	tagline: "八个单元，每单元四关。打过才开下一关。阳光只从答题、拼写、朗读和填空来。",
 	todayNone: "还没答题",
 	todayScore: "今天 {score}",
 	totalAcc: "累计正确 {n}%",
@@ -28,6 +28,21 @@ var zh = {
 	wrongOnly: "只练错题",
 	hearOne: "听一个词",
 	pickGarden: "选园子",
+	mapTitle: "闯关",
+	clearedLevels: "已过 {n} / 32",
+	starRule: "守住得 1 星。正确率到 80% 得 2 星。到 90%，而且家园最多被冲破 1 次，得 3 星。",
+	plantNote: "豆荚和栗壳一开始就有。霜铃从第 2 单元开，双荚第 4 单元，爆莓第 6 单元。",
+	gate1: "词芽",
+	gate2: "词叶",
+	gate3: "词干",
+	gate4: "守园",
+	gate1ask: "英选中",
+	gate2ask: "中选英",
+	gate3ask: "拼写",
+	gate4ask: "综合",
+	thisStars: "本关 {n} 星",
+	campaignDone: "八个单元都守住了。",
+	practiceDone: "错题练习不解锁关卡。",
 	stage1: "晨读园",
 	stage2: "午练园",
 	stage3: "夜闯园",
@@ -50,7 +65,7 @@ var zh = {
 	shovel: "铲子，铲掉植物",
 	locked: "未解锁",
 	answer: "答题",
-	hint: "先点卡片再点草坪。豆荚打本行，栗壳挡路。阳光不自动掉，答题限时 5 秒。",
+	hint: "先点卡片再点草坪。豆荚打本行，栗壳挡路。阳光来自答题、拼写、朗读和填空，限时 5 秒。",
 	listen: "听发音",
 	typeEn: "写出英文",
 	grammar: "语法",
@@ -65,11 +80,11 @@ var zh = {
 	tip2: "每行一把割草机，用过就没了。",
 	tip3: "家园被突破 5 次就失败。",
 	resume: "继续",
-	home: "回草坪",
+	home: "回关卡",
 	win: "草坪守住了",
 	lose: "墨虫进家了",
 	runLine: "这一局答对 {right} / {asked}{pct}，消灭 {kills} 只。",
-	nextOpen: "下一座园子已经打开。",
+	nextOpen: "下一关已经打开。",
 	tryAgain: "错题记在本子上了，再守一次会更容易。",
 	weak: "本局薄弱词",
 	plantSun: "日芽",
@@ -81,7 +96,7 @@ var zh = {
 	floatSun: "阳光不够",
 	floatCool: "冷却中",
 	floatTaken: "这里有植物",
-	floatLocked: "后面的园子解锁",
+	floatLocked: "第 {n} 单元解锁",
 	floatBoom: "爆！",
 	floatLeak: "漏了",
 	localeLabel: "界面语言",
@@ -89,6 +104,7 @@ var zh = {
 	readWord: "读词",
 	readLine: "读句",
 	clozeBtn: "填空",
+	spellBtn: "拼写",
 	clozeSub: "句子填空",
 	rec: "请对着麦克风读",
 	scoring: "正在打分",
@@ -104,7 +120,7 @@ var zh = {
 var en = {
 	appTitle: "Word Sprout Lawn",
 	book: "PEP · Grade 7, Book 2",
-	tagline: "Five rows, five sprouts. Ink-bugs come from the right. Sun comes only from quizzes, reading aloud, and cloze.",
+	tagline: "Eight units, four levels each. Clear one to open the next. Sun comes only from quizzes, spelling, reading aloud, and cloze.",
 	todayNone: "Nothing answered yet",
 	todayScore: "Today {score}",
 	totalAcc: "Overall {n}% correct",
@@ -123,6 +139,21 @@ var en = {
 	wrongOnly: "Missed words only",
 	hearOne: "Hear a word",
 	pickGarden: "Choose a garden",
+	mapTitle: "Levels",
+	clearedLevels: "Cleared {n} / 32",
+	starRule: "Survive for 1 star. 80% correct for 2 stars. 90% correct and at most one leak for 3 stars.",
+	plantNote: "Pea and nut are ready now. Frost opens in unit 2, twin in unit 4, berry in unit 6.",
+	gate1: "Sprout",
+	gate2: "Leaf",
+	gate3: "Stem",
+	gate4: "Guard",
+	gate1ask: "EN to CN",
+	gate2ask: "CN to EN",
+	gate3ask: "Spell",
+	gate4ask: "Mixed",
+	thisStars: "{n} stars",
+	campaignDone: "All eight units are clear.",
+	practiceDone: "Practice does not unlock a level.",
 	stage1: "Morning Garden",
 	stage2: "Noon Garden",
 	stage3: "Night Garden",
@@ -145,7 +176,7 @@ var en = {
 	shovel: "Shovel, dig up a plant",
 	locked: "Locked",
 	answer: "Quiz",
-	hint: "Tap a card, then the lawn. Peas shoot the row, nuts block. Sun does not fall by itself. Quizzes last 5 seconds.",
+	hint: "Tap a card, then the lawn. Peas shoot the row, nuts block. Sun comes from quizzes, spelling, reading, and cloze. 5 seconds.",
 	listen: "Listen",
 	typeEn: "Type the English",
 	grammar: "Grammar",
@@ -160,11 +191,11 @@ var en = {
 	tip2: "Each row has one mower. Once it runs, it is gone.",
 	tip3: "Five breakthroughs and the lawn is lost.",
 	resume: "Resume",
-	home: "Back to the lawn",
+	home: "Levels",
 	win: "Lawn held",
 	lose: "The bugs got in",
 	runLine: "This round {right} / {asked} correct{pct}. Defeated {kills}.",
-	nextOpen: "The next garden is open.",
+	nextOpen: "The next level is open.",
 	tryAgain: "Misses are in the book. Another try will be easier.",
 	weak: "Shaky words this round",
 	plantSun: "Sprout",
@@ -176,7 +207,7 @@ var en = {
 	floatSun: "Need sun",
 	floatCool: "Cooling",
 	floatTaken: "Occupied",
-	floatLocked: "Locked",
+	floatLocked: "Unlocks in unit {n}",
 	floatBoom: "Boom",
 	floatLeak: "Leak",
 	localeLabel: "Interface language",
@@ -184,6 +215,7 @@ var en = {
 	readWord: "Read word",
 	readLine: "Read line",
 	clozeBtn: "Cloze",
+	spellBtn: "Spell",
 	clozeSub: "Sentence cloze",
 	rec: "Read into the mic",
 	scoring: "Scoring",
@@ -3730,6 +3762,57 @@ function makeQuestion(stage, pool, all, recent) {
 		reward: 40
 	};
 }
+function makeSpell(pool, recent) {
+	const news = pool.filter((w) => !w.review);
+	const src = news.length ? news : pool;
+	if (!src.length) return null;
+	const singles = src.filter((w) => !w.en.includes(" "));
+	const bag = singles.length ? singles : src;
+	const fresh = bag.filter((w) => !recent.includes(`spell|${wordKey(w)}`));
+	const pick = fresh.length ? fresh : bag;
+	const word = pick[Math.floor(Math.random() * pick.length)];
+	return {
+		kind: "spell",
+		prompt: word.cn,
+		sub: `${word.pos} · Unit ${word.unit}`,
+		answer: word.en,
+		also: word.also ?? [],
+		speak: word.en,
+		explain: `${word.en}  ${word.pos}  ${word.cn}`,
+		wordKey: `spell|${wordKey(word)}`,
+		en: word.en,
+		cn: word.cn,
+		pos: word.pos,
+		unit: word.unit,
+		reward: 40
+	};
+}
+function makeGateQuestion(gate, pool, all, recent, spellTurn) {
+	if (!pool.length) return null;
+	if (gate === 1) return makeQuestion(1, pool, all, recent);
+	if (gate === 2) return makeQuestion(2, pool, all, recent);
+	if (gate === 3 || spellTurn) return makeSpell(pool, recent);
+	return makeUnitGrammar(pool, recent) ?? makeWordCloze(pool, all, recent);
+}
+function makeUnitGrammar(pool, recent) {
+	const units = new Set(pool.map((w) => w.unit));
+	const owned = CLOZES.filter((c) => units.has(c.unit));
+	if (!owned.length) return null;
+	const fresh = owned.filter((c) => !recent.includes(`gram|${c.unit}|${c.prompt}`));
+	const bag = fresh.length ? fresh : owned;
+	const c = bag[Math.floor(Math.random() * bag.length)];
+	const speak = c.prompt.replace("____", c.answer).replace("____", c.answer);
+	return mcFrom(c.prompt, `Unit ${c.unit}`, c.answer, c.choices.filter((x) => x !== c.answer), {
+		speak,
+		explain: c.explain,
+		wordKey: `gram|${c.unit}|${c.prompt}`,
+		en: c.answer,
+		cn: c.explain,
+		pos: "语法",
+		unit: c.unit,
+		reward: 30
+	});
+}
 function spokenLine(en, pos) {
 	const p = pos.toLowerCase();
 	let frame = "Look at the \0.";
@@ -3764,13 +3847,267 @@ function makeWordCloze(pool, all, recent) {
 		reward: 30
 	});
 }
-function poolFor(units, includeReview, wrongOnly, wrong) {
-	return WORDS.filter((w) => {
-		if (!units.includes(w.unit)) return false;
-		if (w.review && !includeReview) return false;
-		if (wrongOnly && !wrong[wordKey(w)]) return false;
-		return true;
-	});
+var GATES = [
+	1,
+	2,
+	3,
+	4
+];
+var LEVELS = Array.from({ length: 8 }, (_, i) => i + 1).flatMap((unit) => GATES.map((gate) => ({
+	unit,
+	gate,
+	key: `${unit}-${gate}`
+})));
+var SUN = {
+	1: 225,
+	2: 175,
+	3: 140,
+	4: 110
+};
+var QUIZ = {
+	1: 22,
+	2: 18,
+	3: 16,
+	4: 14
+};
+var PREP = {
+	1: 12,
+	2: 10,
+	3: 9,
+	4: 8
+};
+var WAVES = {
+	1: [
+		[{
+			type: "ink",
+			count: 3,
+			gap: 5.4
+		}],
+		[{
+			type: "ink",
+			count: 5,
+			gap: 4.2
+		}],
+		[{
+			type: "ink",
+			count: 6,
+			gap: 3.2
+		}]
+	],
+	2: [
+		[{
+			type: "ink",
+			count: 4,
+			gap: 4.4
+		}],
+		[{
+			type: "ink",
+			count: 4,
+			gap: 3.5
+		}, {
+			type: "dash",
+			count: 2,
+			gap: 3.8
+		}],
+		[{
+			type: "ink",
+			count: 5,
+			gap: 3.1
+		}, {
+			type: "dash",
+			count: 3,
+			gap: 3
+		}],
+		[{
+			type: "dash",
+			count: 5,
+			gap: 2.5
+		}, {
+			type: "ink",
+			count: 4,
+			gap: 2.8
+		}]
+	],
+	3: [
+		[{
+			type: "ink",
+			count: 4,
+			gap: 3.8
+		}, {
+			type: "dash",
+			count: 2,
+			gap: 3.2
+		}],
+		[{
+			type: "shell",
+			count: 2,
+			gap: 5
+		}, {
+			type: "ink",
+			count: 4,
+			gap: 3
+		}],
+		[{
+			type: "dash",
+			count: 5,
+			gap: 2.3
+		}],
+		[{
+			type: "shell",
+			count: 2,
+			gap: 4.2
+		}, {
+			type: "dash",
+			count: 3,
+			gap: 2.5
+		}],
+		[
+			{
+				type: "ink",
+				count: 5,
+				gap: 2.5
+			},
+			{
+				type: "shell",
+				count: 2,
+				gap: 3.4
+			},
+			{
+				type: "dash",
+				count: 3,
+				gap: 2.2
+			}
+		]
+	],
+	4: [
+		[{
+			type: "ink",
+			count: 4,
+			gap: 3.4
+		}, {
+			type: "dash",
+			count: 2,
+			gap: 2.8
+		}],
+		[{
+			type: "shell",
+			count: 2,
+			gap: 4.4
+		}, {
+			type: "ink",
+			count: 4,
+			gap: 2.8
+		}],
+		[{
+			type: "dash",
+			count: 6,
+			gap: 2
+		}],
+		[{
+			type: "shell",
+			count: 3,
+			gap: 3.6
+		}, {
+			type: "dash",
+			count: 3,
+			gap: 2.3
+		}],
+		[{
+			type: "ink",
+			count: 5,
+			gap: 2.2
+		}, {
+			type: "shell",
+			count: 2,
+			gap: 3.2
+		}],
+		[
+			{
+				type: "dash",
+				count: 4,
+				gap: 1.8
+			},
+			{
+				type: "shell",
+				count: 2,
+				gap: 2.8
+			},
+			{
+				type: "ink",
+				count: 4,
+				gap: 2
+			}
+		]
+	]
+};
+function newWords(unit) {
+	return WORDS.filter((w) => w.unit === unit && !w.review);
+}
+function wordsForLevel(unit, gate) {
+	const words = newWords(unit);
+	const mid = Math.ceil(words.length / 2);
+	if (gate === 1) return words.slice(0, Math.max(1, mid));
+	if (gate === 2) {
+		const rest = words.slice(mid);
+		return rest.length ? rest : words;
+	}
+	return words;
+}
+function distractorsFor(unit) {
+	const unitWords = newWords(unit);
+	return unitWords.length >= 4 ? unitWords : WORDS.filter((w) => !w.review);
+}
+function setupFor(unit, gate) {
+	return {
+		waves: WAVES[gate],
+		sun: SUN[gate],
+		quizInterval: QUIZ[gate],
+		prep: PREP[gate],
+		boss: gate === 4,
+		plantUnit: unit
+	};
+}
+function practiceSetup(plantUnit) {
+	return {
+		waves: WAVES[2],
+		sun: 175,
+		quizInterval: 18,
+		prep: 10,
+		boss: false,
+		plantUnit
+	};
+}
+function isPlayable(stars, unit, gate) {
+	const idx = LEVELS.findIndex((level) => level.unit === unit && level.gate === gate);
+	if (idx <= 0) return true;
+	return (stars[LEVELS[idx - 1].key] ?? 0) >= 1;
+}
+function hasNextLevel(unit, gate) {
+	const idx = LEVELS.findIndex((level) => level.unit === unit && level.gate === gate);
+	return idx >= 0 && idx < LEVELS.length - 1;
+}
+function unlockedUnit(stars) {
+	let unit = 1;
+	for (let u = 1; u < 8; u++) if ((stars[`${u}-4`] ?? 0) >= 1) unit = u + 1;
+	return unit;
+}
+function rateStars(hearts, right, asked) {
+	const acc = asked > 0 ? right / asked : 0;
+	if (acc >= .9 && 5 - hearts <= 1) return 3;
+	if (acc >= .8) return 2;
+	return 1;
+}
+function gateKey(gate) {
+	if (gate === 1) return "gate1";
+	if (gate === 2) return "gate2";
+	if (gate === 3) return "gate3";
+	return "gate4";
+}
+function gateAskKey(gate) {
+	if (gate === 1) return "gate1ask";
+	if (gate === 2) return "gate2ask";
+	if (gate === 3) return "gate3ask";
+	return "gate4ask";
 }
 function toBase64(buf) {
 	const bytes = new Uint8Array(buf);
@@ -3899,7 +4236,7 @@ var PLANT_INFO = {
 		cost: 175,
 		hp: 110,
 		recharge: 7.5,
-		unlock: 1,
+		unlock: 2,
 		role: "减速",
 		blurb: "冰豆让墨虫变慢"
 	},
@@ -3908,7 +4245,7 @@ var PLANT_INFO = {
 		cost: 200,
 		hp: 120,
 		recharge: 7.5,
-		unlock: 2,
+		unlock: 4,
 		role: "连射",
 		blurb: "一前一后两颗豆子"
 	},
@@ -3917,7 +4254,7 @@ var PLANT_INFO = {
 		cost: 150,
 		hp: 220,
 		recharge: 12,
-		unlock: 3,
+		unlock: 6,
 		role: "清场",
 		blurb: "种下后爆开，伤一片"
 	}
@@ -3965,200 +4302,6 @@ var ENEMY_INFO = {
 		name: "墨团"
 	}
 };
-var WAVES = {
-	1: [
-		[{
-			type: "ink",
-			count: 4,
-			gap: 5.2
-		}],
-		[{
-			type: "ink",
-			count: 6,
-			gap: 4.1
-		}],
-		[{
-			type: "ink",
-			count: 5,
-			gap: 3.5
-		}, {
-			type: "dash",
-			count: 2,
-			gap: 4.4
-		}],
-		[{
-			type: "ink",
-			count: 7,
-			gap: 3
-		}, {
-			type: "dash",
-			count: 3,
-			gap: 3.6
-		}],
-		[{
-			type: "ink",
-			count: 6,
-			gap: 2.5
-		}, {
-			type: "dash",
-			count: 5,
-			gap: 2.7
-		}]
-	],
-	2: [
-		[{
-			type: "ink",
-			count: 5,
-			gap: 4
-		}],
-		[{
-			type: "ink",
-			count: 4,
-			gap: 3.4
-		}, {
-			type: "dash",
-			count: 3,
-			gap: 3.2
-		}],
-		[{
-			type: "shell",
-			count: 2,
-			gap: 5
-		}, {
-			type: "ink",
-			count: 5,
-			gap: 3
-		}],
-		[{
-			type: "dash",
-			count: 7,
-			gap: 2.4
-		}],
-		[{
-			type: "shell",
-			count: 3,
-			gap: 4.2
-		}, {
-			type: "dash",
-			count: 4,
-			gap: 2.6
-		}],
-		[{
-			type: "ink",
-			count: 6,
-			gap: 2.4
-		}, {
-			type: "dash",
-			count: 5,
-			gap: 2.2
-		}],
-		[
-			{
-				type: "shell",
-				count: 4,
-				gap: 3.4
-			},
-			{
-				type: "dash",
-				count: 6,
-				gap: 2
-			},
-			{
-				type: "ink",
-				count: 4,
-				gap: 2.2
-			}
-		]
-	],
-	3: [
-		[{
-			type: "ink",
-			count: 5,
-			gap: 3.2
-		}, {
-			type: "dash",
-			count: 3,
-			gap: 2.6
-		}],
-		[{
-			type: "shell",
-			count: 3,
-			gap: 4
-		}, {
-			type: "dash",
-			count: 4,
-			gap: 2.2
-		}],
-		[{
-			type: "dash",
-			count: 8,
-			gap: 1.8
-		}],
-		[{
-			type: "shell",
-			count: 4,
-			gap: 3.2
-		}, {
-			type: "ink",
-			count: 6,
-			gap: 2
-		}],
-		[{
-			type: "dash",
-			count: 6,
-			gap: 1.7
-		}, {
-			type: "shell",
-			count: 3,
-			gap: 3
-		}],
-		[{
-			type: "ink",
-			count: 8,
-			gap: 1.8
-		}, {
-			type: "dash",
-			count: 6,
-			gap: 1.6
-		}],
-		[{
-			type: "shell",
-			count: 5,
-			gap: 2.8
-		}, {
-			type: "dash",
-			count: 6,
-			gap: 1.5
-		}],
-		[
-			{
-				type: "ink",
-				count: 6,
-				gap: 1.6
-			},
-			{
-				type: "shell",
-				count: 4,
-				gap: 2.4
-			},
-			{
-				type: "dash",
-				count: 6,
-				gap: 1.4
-			}
-		]
-	]
-};
-var STAGE_SUN = {
-	1: 225,
-	2: 175,
-	3: 125
-};
-var STAGE_QUIZ = {
-	1: 20,
-	2: 17,
-	3: 15
-};
 function nid(sim) {
 	sim.nextId += 1;
 	return sim.nextId;
@@ -4179,11 +4322,13 @@ function schedule(groups, rowOffset) {
 	}
 	return spawns;
 }
-function createSim(stage) {
+function createSim(setup) {
 	return {
-		stage,
+		plantUnit: setup.plantUnit,
+		boss: setup.boss,
+		waves: setup.waves,
 		time: 0,
-		sun: STAGE_SUN[stage],
+		sun: setup.sun,
 		hearts: 5,
 		plants: [],
 		enemies: [],
@@ -4207,12 +4352,12 @@ function createSim(stage) {
 		},
 		spawns: [],
 		waiting: true,
-		prep: stage === 1 ? 12 : stage === 2 ? 10 : 9,
+		prep: setup.prep,
 		wave: 0,
-		waveCount: WAVES[stage].length,
+		waveCount: setup.waves.length,
 		over: null,
 		quizTimer: 8,
-		quizInterval: STAGE_QUIZ[stage],
+		quizInterval: setup.quizInterval,
 		quizArmed: false,
 		sky: 6.5,
 		waveClock: 0,
@@ -4270,8 +4415,10 @@ function explode(sim, p, events) {
 }
 function launch(sim) {
 	if (sim.wave >= sim.waveCount) return false;
-	const spawns = schedule(WAVES[sim.stage][sim.wave], sim.wave);
-	if (sim.stage === 3 && sim.wave === sim.waveCount - 1) {
+	const groups = sim.waves[sim.wave];
+	if (!groups) return false;
+	const spawns = schedule(groups, sim.wave);
+	if (sim.boss && sim.wave === sim.waveCount - 1) {
 		const last = spawns[spawns.length - 1]?.t ?? 1;
 		spawns.push({
 			t: last + 2,
@@ -4295,7 +4442,7 @@ function tryPlace(sim, type, row, col) {
 	if (sim.over || type === "sun") return "bad";
 	if (row < 0 || col < 0 || row >= 5 || col >= 9) return "bad";
 	const info = PLANT_INFO[type];
-	if (sim.stage < info.unlock) return "locked";
+	if (sim.plantUnit < info.unlock) return "locked";
 	if (sim.plants.some((p) => p.alive && p.row === row && p.col === col)) return "occupied";
 	if (sim.recharge[type] > 0) return "cooldown";
 	if (sim.sun < info.cost) return "sun";
@@ -4662,11 +4809,11 @@ function loadImages() {
 	map.set("boss", map.get("shell"));
 	return map;
 }
-function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
+function LawnBattle({ setup, gate, title, pool, all, records, hasNext, onAnswer, onWin, onExit }) {
 	const locale = useLocale();
 	const canvasRef = (0, import_react.useRef)(null);
 	const simRef = (0, import_react.useRef)(null);
-	if (!simRef.current) simRef.current = createSim(stage);
+	if (!simRef.current) simRef.current = createSim(setup);
 	const imagesRef = (0, import_react.useRef)(null);
 	if (!imagesRef.current) imagesRef.current = loadImages();
 	const layoutRef = (0, import_react.useRef)({
@@ -4704,6 +4851,7 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 		right: 0,
 		wrongs: []
 	});
+	const [earned, setEarned] = (0, import_react.useState)(0);
 	const closeTimer = (0, import_react.useRef)(0);
 	const settledRef = (0, import_react.useRef)(false);
 	const deadlineRef = (0, import_react.useRef)(0);
@@ -4711,6 +4859,10 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 	const phaseRef = (0, import_react.useRef)(phase);
 	const voiceRef = (0, import_react.useRef)(null);
 	const quizTickRef = (0, import_react.useRef)(() => {});
+	const runRef = (0, import_react.useRef)(run);
+	const onWinRef = (0, import_react.useRef)(onWin);
+	const spellTurnRef = (0, import_react.useRef)(true);
+	onWinRef.current = onWin;
 	phaseRef.current = phase;
 	voiceRef.current = voice;
 	(0, import_react.useEffect)(() => {
@@ -4783,7 +4935,7 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 			cancelAnimationFrame(raf);
 			obs.disconnect();
 		};
-	}, [stage]);
+	}, [gate]);
 	const openQuizRef = (0, import_react.useRef)(() => {});
 	openQuizRef.current = () => {
 		openQuiz();
@@ -4805,7 +4957,17 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 	function openQuiz() {
 		const sim = simRef.current;
 		if (!sim || sim.over || quizRef.current || voiceRef.current) return;
-		const q = makeQuestion(stage, pool, all, recentRef.current);
+		const q = makeGateQuestion(gate, pool, all, recentRef.current, spellTurnRef.current);
+		if (gate === 4) spellTurnRef.current = !spellTurnRef.current;
+		if (!q) return;
+		recentRef.current = [...recentRef.current, q.wordKey].slice(-12);
+		present(q);
+	}
+	function openSpell() {
+		const sim = simRef.current;
+		if (!sim || sim.over || quizRef.current || voiceRef.current) return;
+		const q = makeSpell(pool, recentRef.current);
+		if (!q) return;
 		recentRef.current = [...recentRef.current, q.wordKey].slice(-12);
 		present(q);
 	}
@@ -4847,7 +5009,10 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 			playCue("win");
 			if (!wonRef.current) {
 				wonRef.current = true;
-				onWin();
+				const tally = runRef.current;
+				const stars = rateStars(simRef.current?.hearts ?? 5, tally.right, tally.asked);
+				setEarned(stars);
+				onWinRef.current(stars);
 			}
 		} else if (ev === "lose") playCue("lose");
 		else if (ev === "boom") playCue("boom");
@@ -4872,15 +5037,18 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 			correct,
 			book: q.pos !== "语法"
 		});
-		setRun((r) => ({
-			asked: r.asked + 1,
-			right: r.right + (correct ? 1 : 0),
-			wrongs: correct ? r.wrongs : [...r.wrongs, {
+		const prev = runRef.current;
+		const next = {
+			asked: prev.asked + 1,
+			right: prev.right + (correct ? 1 : 0),
+			wrongs: correct ? prev.wrongs : [...prev.wrongs, {
 				en: q.en,
 				cn: q.pos === "语法" ? q.explain : q.cn,
 				pos: q.pos
 			}].slice(-8)
-		}));
+		};
+		runRef.current = next;
+		setRun(next);
 		const sim = simRef.current;
 		if (!sim) return;
 		if (correct) {
@@ -5082,10 +5250,9 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 		} else if (result === "sun") addFloat(sim, col + .5, row + .3, t("floatSun"), "#c94b46");
 		else if (result === "cooldown") addFloat(sim, col + .5, row + .3, t("floatCool"), "#8a5a10");
 		else if (result === "occupied") addFloat(sim, col + .5, row + .3, t("floatTaken"), "#243028");
-		else if (result === "locked") addFloat(sim, col + .5, row + .3, t("floatLocked"), "#243028");
+		else if (result === "locked") addFloat(sim, col + .5, row + .3, t("floatLocked", { n: PLANT_INFO[plant].unlock }), "#243028");
 	}
-	const stageName = t(stage === 1 ? "stage1" : stage === 2 ? "stage2" : "stage3");
-	const rewardLabel = stage === 3 ? "+40" : "+25";
+	const rewardLabel = gate === 4 ? "+30–40" : gate === 3 ? "+40" : "+25";
 	const note = quiz && quiz.pos === "语法" && locale === "en" ? clozeExplainEn(quiz.prompt) ?? quiz.explain : quiz?.explain;
 	const quizSub = !quiz ? "" : quiz.wordKey.startsWith("cloze|") ? `${t("clozeSub")} · Unit ${quiz.unit}` : quiz.pos === "语法" ? `Unit ${quiz.unit} · ${t("grammar")}` : quiz.kind === "spell" ? `${quiz.pos} · Unit ${quiz.unit} · ${t("typeEn")}` : quiz.sub;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -5117,7 +5284,7 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 						className: "ml-auto text-right text-sm",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "font-display text-base font-bold",
-							children: stageName
+							children: title
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "text-cream/80",
 							children: [hud.wave === 0 ? t("prep") : t("wave", {
@@ -5182,7 +5349,7 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 						className: "flex min-w-0 flex-1 gap-2 overflow-x-auto pb-1",
 						children: ORDER.map((type, index) => {
 							const info = PLANT_INFO[type];
-							const locked = stage < info.unlock;
+							const locked = setup.plantUnit < info.unlock;
 							const left = hud.recharge[type];
 							const poor = hud.sun < info.cost;
 							const on = tool.plant === type && !tool.shovel;
@@ -5244,8 +5411,20 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 				children: t("hint")
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "grid grid-cols-3 gap-2 px-2 pt-2 pb-3",
+				className: "grid grid-cols-2 gap-2 px-2 pt-2 pb-3 sm:grid-cols-4",
 				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						className: "min-h-11 rounded-2xl bg-gold text-sm font-bold text-ink",
+						onClick: () => {
+							unlockSound();
+							openSpell();
+						},
+						children: [t("spellBtn"), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "block text-[10px] font-semibold",
+							children: "+40"
+						})]
+					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
 						className: "min-h-11 rounded-2xl bg-cream/15 text-sm font-bold text-cream",
@@ -5509,9 +5688,28 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 								kills: hud.kills
 							})
 						}),
-						hud.over === "win" && stage < 3 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						hud.over === "win" && records && earned > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+							className: "mt-2 font-display text-2xl tracking-widest text-gold-deep",
+							children: [
+								"★".repeat(earned),
+								"☆".repeat(3 - earned),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "ml-2 font-sans text-base font-bold tracking-normal text-ink",
+									children: t("thisStars", { n: earned })
+								})
+							]
+						}),
+						hud.over === "win" && records && hasNext && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "mt-2 text-meadow",
 							children: t("nextOpen")
+						}),
+						hud.over === "win" && records && !hasNext && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-2 text-meadow",
+							children: t("campaignDone")
+						}),
+						hud.over === "win" && !records && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-2 text-meadow",
+							children: t("practiceDone")
 						}),
 						hud.over === "lose" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "mt-2",
@@ -5699,11 +5897,8 @@ function drawMower(ctx, x, y, ch) {
 	ctx.restore();
 }
 var DEFAULT_SAVE = {
-	v: 1,
-	unlocked: 1,
-	units: [1],
-	includeReview: false,
-	wrongOnly: false,
+	v: 2,
+	stars: {},
 	wrong: {},
 	wins: 0,
 	answered: 0,
@@ -5714,15 +5909,48 @@ var DEFAULT_SAVE = {
 		correct: 0
 	}
 };
-var KEY = "ciya-lawn-save-v1";
+var KEY = "ciya-lawn-save-v2";
+var OLD_KEY = "ciya-lawn-save-v1";
 function localToday() {
 	const d = /* @__PURE__ */ new Date();
 	return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 }
+function cleanStars(raw) {
+	const stars = {};
+	if (!raw || typeof raw !== "object") return stars;
+	for (const [key, value] of Object.entries(raw)) {
+		if (!/^[1-8]-[1-4]$/.test(key)) continue;
+		if (value === 1 || value === 2 || value === 3) stars[key] = value;
+	}
+	return stars;
+}
+function fromParsed(parsed) {
+	const today = parsed.today?.date ? parsed.today : {
+		date: localToday(),
+		answered: 0,
+		correct: 0
+	};
+	return {
+		v: 2,
+		stars: cleanStars(parsed.stars),
+		wrong: parsed.wrong && typeof parsed.wrong === "object" ? parsed.wrong : {},
+		wins: typeof parsed.wins === "number" ? parsed.wins : 0,
+		answered: typeof parsed.answered === "number" ? parsed.answered : 0,
+		correct: typeof parsed.correct === "number" ? parsed.correct : 0,
+		today
+	};
+}
 function loadSave() {
-	if (typeof window === "undefined") return DEFAULT_SAVE;
+	if (typeof window === "undefined") return {
+		...DEFAULT_SAVE,
+		today: {
+			date: localToday(),
+			answered: 0,
+			correct: 0
+		}
+	};
 	try {
-		const raw = window.localStorage.getItem(KEY);
+		const raw = window.localStorage.getItem(KEY) ?? window.localStorage.getItem(OLD_KEY);
 		if (!raw) return {
 			...DEFAULT_SAVE,
 			today: {
@@ -5732,17 +5960,24 @@ function loadSave() {
 			}
 		};
 		const parsed = JSON.parse(raw);
-		if (!parsed || parsed.v !== 1 || !Array.isArray(parsed.units)) return DEFAULT_SAVE;
-		const units = parsed.units.filter((n) => n >= 1 && n <= 8);
+		if (!parsed || parsed.v !== 1 && parsed.v !== 2) return {
+			...DEFAULT_SAVE,
+			today: {
+				date: localToday(),
+				answered: 0,
+				correct: 0
+			}
+		};
+		return fromParsed(parsed);
+	} catch {
 		return {
 			...DEFAULT_SAVE,
-			...parsed,
-			units: units.length ? units : [1],
-			wrong: parsed.wrong && typeof parsed.wrong === "object" ? parsed.wrong : {},
-			unlocked: parsed.unlocked === 2 || parsed.unlocked === 3 ? parsed.unlocked : 1
+			today: {
+				date: localToday(),
+				answered: 0,
+				correct: 0
+			}
 		};
-	} catch {
-		return DEFAULT_SAVE;
 	}
 }
 function persistSave(save) {
@@ -5788,16 +6023,10 @@ function applyAnswer(save, item) {
 		correct: save.correct + (item.correct ? 1 : 0)
 	};
 }
-var STAGE_IDS = [
-	1,
-	2,
-	3
-];
 function Home() {
 	const locale = useLocale();
 	const [save, setSave] = (0, import_react.useState)(null);
 	const [ready, setReady] = (0, import_react.useState)(false);
-	const [stage, setStage] = (0, import_react.useState)(1);
 	const [screen, setScreen] = (0, import_react.useState)("home");
 	const [battle, setBattle] = (0, import_react.useState)(null);
 	const [flip, setFlip] = (0, import_react.useState)(null);
@@ -5809,11 +6038,8 @@ function Home() {
 		if (ready && save) persistSave(save);
 	}, [save, ready]);
 	const data = save ?? {
-		v: 1,
-		unlocked: 1,
-		units: [1],
-		includeReview: false,
-		wrongOnly: false,
+		v: 2,
+		stars: {},
 		wrong: {},
 		wins: 0,
 		answered: 0,
@@ -5824,46 +6050,45 @@ function Home() {
 			correct: 0
 		}
 	};
-	const pool = (0, import_react.useMemo)(() => poolFor(data.units, data.includeReview, data.wrongOnly, data.wrong), [
-		data.units,
-		data.includeReview,
-		data.wrongOnly,
-		data.wrong
-	]);
 	const wrongList = Object.entries(data.wrong).sort((a, b) => b[1].miss - a[1].miss || a[1].unit - b[1].unit);
-	const stages = STAGE_IDS.map((id) => ({
-		id,
-		name: t(id === 1 ? "stage1" : id === 2 ? "stage2" : "stage3"),
-		ask: t(id === 1 ? "stage1ask" : id === 2 ? "stage2ask" : "stage3ask"),
-		note: t(id === 1 ? "stage1note" : id === 2 ? "stage2note" : "stage3note")
-	}));
-	function patch(partial) {
-		setSave((prev) => ({
-			...prev ?? data,
-			...partial
-		}));
+	const practicePool = practiceWords(wrongList);
+	const cleared = LEVELS.filter((level) => (data.stars[level.key] ?? 0) >= 1).length;
+	if (battle && save) {
+		const level = battle.kind === "level";
+		const unit = level ? battle.unit : unlockedUnit(save.stars);
+		const gate = level ? battle.gate : 2;
+		const pool = level ? wordsForLevel(battle.unit, battle.gate) : battle.pool;
+		const all = level ? distractorsFor(battle.unit) : WORDS.filter((word) => !word.review);
+		const title = level ? `Unit ${battle.unit} · ${t(gateKey(battle.gate))}` : t("reviewBattle");
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LawnBattle, {
+			setup: level ? setupFor(battle.unit, battle.gate) : practiceSetup(unit),
+			gate,
+			title,
+			pool,
+			all: all.length >= 4 ? all : WORDS.filter((word) => !word.review),
+			records: level,
+			hasNext: level ? hasNextLevel(battle.unit, battle.gate) : false,
+			onAnswer: (item) => setSave((prev) => prev ? applyAnswer(prev, item) : prev),
+			onWin: (stars) => setSave((prev) => {
+				if (!prev) return prev;
+				if (battle.kind !== "level") return {
+					...prev,
+					wins: prev.wins + 1
+				};
+				const key = `${battle.unit}-${battle.gate}`;
+				const best = Math.max(prev.stars[key] ?? 0, stars);
+				return {
+					...prev,
+					wins: prev.wins + 1,
+					stars: {
+						...prev.stars,
+						[key]: best
+					}
+				};
+			}),
+			onExit: () => setBattle(null)
+		}, level ? `${battle.unit}-${battle.gate}` : "practice");
 	}
-	function toggleUnit(id) {
-		const units = data.units.includes(id) ? data.units.filter((n) => n !== id) : [...data.units, id].sort((a, b) => a - b);
-		if (!units.length) return;
-		patch({ units });
-	}
-	if (battle && save) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LawnBattle, {
-		stage: battle.stage,
-		pool: battle.pool,
-		all: WORDS.filter((w) => !w.review || save.includeReview),
-		onAnswer: (item) => setSave((prev) => prev ? applyAnswer(prev, item) : prev),
-		onWin: () => setSave((prev) => {
-			if (!prev) return prev;
-			const unlocked = Math.max(prev.unlocked, Math.min(3, battle.stage + 1)) || 1;
-			return {
-				...prev,
-				unlocked,
-				wins: prev.wins + 1
-			};
-		}),
-		onExit: () => setBattle(null)
-	});
 	const todayLine = data.today.answered ? t("todayScore", { score: `${data.today.correct}/${data.today.answered}` }) : t("todayNone");
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
 		className: "min-h-dvh bg-meadow-deep text-ink",
@@ -5894,7 +6119,8 @@ function Home() {
 					children: [
 						todayLine,
 						data.answered > 0 ? ` · ${t("totalAcc", { n: Math.round(data.correct / data.answered * 100) })}` : "",
-						data.wins > 0 ? ` · ${t("wins", { n: data.wins })}` : ""
+						data.wins > 0 ? ` · ${t("wins", { n: data.wins })}` : "",
+						` · ${t("clearedLevels", { n: cleared })}`
 					]
 				}),
 				data.today.answered > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -5964,32 +6190,25 @@ function Home() {
 						}) }, key);
 					})
 				}),
-				wrongList.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				practicePool.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
 					className: "mt-4 min-h-12 w-full rounded-full bg-meadow font-bold text-cream",
 					onClick: () => {
-						const units = [...new Set(wrongList.map(([, item]) => item.unit))].sort((a, b) => a - b);
-						patch({
-							units,
-							wrongOnly: true,
-							includeReview: true
-						});
-						const nextPool = poolFor(units, true, true, data.wrong);
+						unlockSound();
 						setScreen("home");
-						setStage(data.unlocked >= 2 ? 2 : 1);
 						setBattle({
-							stage: data.unlocked >= 2 ? 2 : 1,
-							pool: nextPool
+							kind: "practice",
+							pool: practicePool
 						});
 					},
 					children: t("reviewBattle")
 				})
 			] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "mb-3 flex items-end justify-between gap-3",
+					className: "mb-2 flex items-end justify-between gap-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 						className: "font-display text-2xl font-bold",
-						children: t("pickUnits")
+						children: t("mapTitle")
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						className: "inline-flex min-h-11 items-center gap-1 text-sm font-bold text-meadow",
@@ -5997,125 +6216,87 @@ function Home() {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, { className: "size-4" }), t("wrongCount", { n: wrongList.length })]
 					})]
 				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-sm text-muted",
+					children: t("starRule")
+				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "grid grid-cols-2 gap-2 sm:grid-cols-4",
+					className: "mt-4 space-y-4",
 					children: UNITS.map((unit) => {
-						const on = data.units.includes(unit.id);
-						const count = WORDS.filter((w) => w.unit === unit.id && !w.review).length;
-						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							"aria-pressed": on,
-							onClick: () => toggleUnit(unit.id),
-							className: `min-h-20 rounded-2xl border px-3 py-2 text-left ${on ? "border-meadow bg-leaf" : "border-line bg-cream-2"}`,
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "flex items-center justify-between text-xs font-bold text-muted",
-									children: [
-										"Unit ",
-										unit.id,
-										on ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "size-4 text-meadow" }) : null
-									]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "mt-1 block font-bold",
-									children: locale === "en" ? unit.en : unit.title
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "mt-0.5 block text-xs text-muted",
-									children: t("newWords", { n: count })
-								})
-							]
-						}, unit.id);
+						const count = newWords(unit.id).length;
+						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mb-1 flex items-baseline justify-between gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", {
+								className: "font-bold",
+								children: [
+									"Unit ",
+									unit.id,
+									" · ",
+									locale === "en" ? unit.en : unit.title
+								]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "shrink-0 text-xs text-muted",
+								children: t("newWords", { n: count })
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "grid grid-cols-4 gap-2",
+							children: GATES.map((gate) => {
+								const open = isPlayable(data.stars, unit.id, gate);
+								const stars = data.stars[`${unit.id}-${gate}`];
+								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									disabled: !open,
+									onClick: () => {
+										unlockSound();
+										setBattle({
+											kind: "level",
+											unit: unit.id,
+											gate
+										});
+									},
+									className: `min-h-20 rounded-2xl border px-1.5 py-2 text-left ${open && !stars ? "border-meadow bg-leaf" : "border-line bg-cream-2"} ${open ? "" : "opacity-55"}`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "flex items-center gap-1 text-[11px] font-bold text-muted",
+										children: [!open ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, { className: "size-3" }) : null, t(gateKey(gate))]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "mt-1 block text-xs font-bold",
+										children: stars ? starMarks(stars) : t(gateAskKey(gate))
+									})]
+								}, gate);
+							})
+						})] }, unit.id);
 					})
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "mt-3 text-sm text-muted",
-					children: UNITS.filter((u) => data.units.includes(u.id)).map((u) => locale === "en" ? u.grammarEn : u.grammar).join("  ·  ")
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "mt-3 flex flex-wrap gap-2",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							"aria-pressed": data.includeReview,
-							onClick: () => patch({ includeReview: !data.includeReview }),
-							className: `min-h-11 rounded-full border px-3 text-sm font-bold ${data.includeReview ? "border-meadow bg-leaf text-meadow" : "border-line bg-cream-2"}`,
-							children: t("reviewWords")
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							"aria-pressed": data.wrongOnly,
-							onClick: () => patch({ wrongOnly: !data.wrongOnly }),
-							className: `min-h-11 rounded-full border px-3 text-sm font-bold ${data.wrongOnly ? "border-meadow bg-leaf text-meadow" : "border-line bg-cream-2"}`,
-							children: t("wrongOnly")
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							className: "inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-sm font-bold text-meadow",
-							onClick: () => {
-								const sample = pool[0];
-								if (sample) {
-									unlockSound();
-									speak(sample.en);
-								}
-							},
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "size-4" }), t("hearOne")]
-						})
-					]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-					className: "mt-6 font-display text-2xl font-bold",
-					children: t("pickGarden")
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "mt-2 grid gap-2 sm:grid-cols-3",
-					children: stages.map((item) => {
-						const locked = item.id > data.unlocked;
-						const on = stage === item.id;
-						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							disabled: locked,
-							onClick: () => setStage(item.id),
-							className: `min-h-24 rounded-2xl border px-3 py-3 text-left ${on && !locked ? "border-meadow bg-meadow text-cream" : "border-line bg-cream-2"} ${locked ? "opacity-60" : ""}`,
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "flex items-center gap-1 font-display text-xl font-bold",
-									children: [locked ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, { className: "size-4" }) : null, item.name]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: `mt-1 block text-sm ${on && !locked ? "text-cream/85" : "text-muted"}`,
-									children: item.ask
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: `mt-1 block text-xs ${on && !locked ? "text-cream/75" : "text-muted"}`,
-									children: item.note
-								})
-							]
-						}, item.id);
-					})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-					type: "button",
-					disabled: pool.length < 4,
-					onClick: () => {
-						unlockSound();
-						setBattle({
-							stage,
-							pool
-						});
-					},
-					className: "mt-5 min-h-12 w-full rounded-full bg-gold text-lg font-bold text-ink disabled:opacity-50",
-					children: pool.length < 4 ? t("needMore") : t("start", {
-						name: stages[stage - 1].name,
-						n: pool.length
-					})
+					className: "mt-4 text-xs text-muted",
+					children: t("plantNote")
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "mt-3 text-center text-xs text-muted",
+					className: "mt-2 text-center text-xs text-muted",
 					children: t("source")
 				})
 			] })
 		})]
 	});
+}
+function starMarks(n) {
+	return `${"★".repeat(n)}${"☆".repeat(3 - n)}`;
+}
+function practiceWords(wrongList) {
+	const seen = /* @__PURE__ */ new Set();
+	const pool = [];
+	for (const [, item] of wrongList) {
+		if (item.pos === "语法") continue;
+		const key = `${item.unit}|${item.en}`;
+		if (seen.has(key)) continue;
+		seen.add(key);
+		pool.push({
+			unit: item.unit,
+			en: item.en,
+			cn: item.cn,
+			pos: item.pos
+		});
+	}
+	return pool;
 }
 export { Home as component };
