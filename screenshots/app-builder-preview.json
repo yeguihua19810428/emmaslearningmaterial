@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "词芽草坪",
+      "hasCanvas": false,
+      "bodyTextLen": 378,
+      "bodyTextHash": "cb1472276e0820dc84102a58428220d249ba2c83108c716b6ef00beab576ad27",
+      "bodyTextPrefix": "人教版 · 七年级下册 词芽草坪 五行草坪，六种词芽。墨虫从右边来，答对课本单词，阳光才会落下。 今天 还没答题 选单元 错题 ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "词芽草坪",
+      "hasCanvas": false,
+      "bodyTextLen": 378,
+      "bodyTextHash": "cb1472276e0820dc84102a58428220d249ba2c83108c716b6ef00beab576ad27",
+      "bodyTextPrefix": "人教版 · 七年级下册 词芽草坪 五行草坪，六种词芽。墨虫从右边来，答对课本单词，阳光才会落下。 今天 还没答题 选单元 错题 ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
