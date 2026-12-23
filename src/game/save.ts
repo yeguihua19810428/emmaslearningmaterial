@@ -1,9 +1,6 @@
 export type Save = {
-  v: 1;
-  unlocked: 1 | 2 | 3;
-  units: number[];
-  includeReview: boolean;
-  wrongOnly: boolean;
+  v: 2;
+  stars: Record<string, 1 | 2 | 3>;
   wrong: Record<string, WrongItem>;
   wins: number;
   answered: number;
@@ -20,11 +17,8 @@ export type WrongItem = {
 };
 
 export const DEFAULT_SAVE: Save = {
-  v: 1,
-  unlocked: 1,
-  units: [1],
-  includeReview: false,
-  wrongOnly: false,
+  v: 2,
+  stars: {},
   wrong: {},
   wins: 0,
   answered: 0,
@@ -32,30 +26,47 @@ export const DEFAULT_SAVE: Save = {
   today: { date: "", answered: 0, correct: 0 },
 };
 
-const KEY = "ciya-lawn-save-v1";
+const KEY = "ciya-lawn-save-v2";
+const OLD_KEY = "ciya-lawn-save-v1";
 
 function localToday() {
   const d = new Date();
   return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 }
 
+function cleanStars(raw: unknown): Save["stars"] {
+  const stars: Save["stars"] = {};
+  if (!raw || typeof raw !== "object") return stars;
+  for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+    if (!/^[1-8]-[1-4]$/.test(key)) continue;
+    if (value === 1 || value === 2 || value === 3) stars[key] = value;
+  }
+  return stars;
+}
+
+function fromParsed(parsed: { stars?: unknown; wrong?: Save["wrong"]; wins?: number; answered?: number; correct?: number; today?: Save["today"] }): Save {
+  const today = parsed.today?.date ? parsed.today : { date: localToday(), answered: 0, correct: 0 };
+  return {
+    v: 2,
+    stars: cleanStars(parsed.stars),
+    wrong: parsed.wrong && typeof parsed.wrong === "object" ? parsed.wrong : {},
+    wins: typeof parsed.wins === "number" ? parsed.wins : 0,
+    answered: typeof parsed.answered === "number" ? parsed.answered : 0,
+    correct: typeof parsed.correct === "number" ? parsed.correct : 0,
+    today,
+  };
+}
+
 export function loadSave(): Save {
-  if (typeof window === "undefined") return DEFAULT_SAVE;
+  if (typeof window === "undefined") return { ...DEFAULT_SAVE, today: { date: localToday(), answered: 0, correct: 0 } };
   try {
-    const raw = window.localStorage.getItem(KEY);
+    const raw = window.localStorage.getItem(KEY) ?? window.localStorage.getItem(OLD_KEY);
     if (!raw) return { ...DEFAULT_SAVE, today: { date: localToday(), answered: 0, correct: 0 } };
-    const parsed = JSON.parse(raw) as Save;
-    if (!parsed || parsed.v !== 1 || !Array.isArray(parsed.units)) return DEFAULT_SAVE;
-    const units = parsed.units.filter((n) => n >= 1 && n <= 8);
-    return {
-      ...DEFAULT_SAVE,
-      ...parsed,
-      units: units.length ? units : [1],
-      wrong: parsed.wrong && typeof parsed.wrong === "object" ? parsed.wrong : {},
-      unlocked: parsed.unlocked === 2 || parsed.unlocked === 3 ? parsed.unlocked : 1,
-    };
+    const parsed = JSON.parse(raw) as { v?: number; stars?: unknown; wrong?: Save["wrong"]; wins?: number; answered?: number; correct?: number; today?: Save["today"] };
+    if (!parsed || (parsed.v !== 1 && parsed.v !== 2)) return { ...DEFAULT_SAVE, today: { date: localToday(), answered: 0, correct: 0 } };
+    return fromParsed(parsed);
   } catch {
-    return DEFAULT_SAVE;
+    return { ...DEFAULT_SAVE, today: { date: localToday(), answered: 0, correct: 0 } };
   }
 }
 
@@ -69,8 +80,7 @@ export function applyAnswer(
   item: { key: string; en: string; cn: string; pos: string; unit: number; correct: boolean; book?: boolean },
 ): Save {
   const date = localToday();
-  const today =
-    save.today.date === date ? { ...save.today } : { date, answered: 0, correct: 0 };
+  const today = save.today.date === date ? { ...save.today } : { date, answered: 0, correct: 0 };
   today.answered += 1;
   if (item.correct) today.correct += 1;
   const wrong = { ...save.wrong };

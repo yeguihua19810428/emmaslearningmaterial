@@ -1,20 +1,21 @@
+import { t } from "@/game/locale";
+
 export type PlantType = "sun" | "pea" | "nut" | "frost" | "twin" | "burst";
 export type EnemyType = "ink" | "dash" | "shell" | "boss";
-export type StageId = 1 | 2 | 3;
 
 export const COLS = 9;
 export const ROWS = 5;
 
 export const PLANT_INFO: Record<
   PlantType,
-  { name: string; cost: number; hp: number; recharge: number; unlock: StageId; role: string; blurb: string }
+  { name: string; cost: number; hp: number; recharge: number; unlock: number; role: string; blurb: string }
 > = {
   sun: { name: "日芽", cost: 50, hp: 80, recharge: 5.5, unlock: 1, role: "产阳光", blurb: "过一会儿结一颗阳光" },
   pea: { name: "豆荚", cost: 100, hp: 120, recharge: 6.5, unlock: 1, role: "直射", blurb: "朝这一行射出豆子" },
   nut: { name: "栗壳", cost: 50, hp: 460, recharge: 9, unlock: 1, role: "硬挡", blurb: "很耐咬，帮豆荚争取时间" },
-  frost: { name: "霜铃", cost: 175, hp: 110, recharge: 7.5, unlock: 1, role: "减速", blurb: "冰豆让墨虫变慢" },
-  twin: { name: "双荚", cost: 200, hp: 120, recharge: 7.5, unlock: 2, role: "连射", blurb: "一前一后两颗豆子" },
-  burst: { name: "爆莓", cost: 150, hp: 220, recharge: 12, unlock: 3, role: "清场", blurb: "种下后爆开，伤一片" },
+  frost: { name: "霜铃", cost: 175, hp: 110, recharge: 7.5, unlock: 2, role: "减速", blurb: "冰豆让墨虫变慢" },
+  twin: { name: "双荚", cost: 200, hp: 120, recharge: 7.5, unlock: 4, role: "连射", blurb: "一前一后两颗豆子" },
+  burst: { name: "爆莓", cost: 150, hp: 220, recharge: 12, unlock: 6, role: "清场", blurb: "种下后爆开，伤一片" },
 };
 
 const SHOOT: Partial<Record<PlantType, { dmg: number; rate: number; slow: number }>> = {
@@ -34,86 +35,16 @@ export function enemyName(type: EnemyType) {
   return ENEMY_INFO[type].name;
 }
 
-type Group = { type: EnemyType; count: number; gap: number };
+export type WaveGroup = { type: EnemyType; count: number; gap: number };
 
-const WAVES: Record<StageId, Group[][]> = {
-  1: [
-    [{ type: "ink", count: 4, gap: 5.2 }],
-    [{ type: "ink", count: 6, gap: 4.1 }],
-    [
-      { type: "ink", count: 5, gap: 3.5 },
-      { type: "dash", count: 2, gap: 4.4 },
-    ],
-    [
-      { type: "ink", count: 7, gap: 3 },
-      { type: "dash", count: 3, gap: 3.6 },
-    ],
-    [
-      { type: "ink", count: 6, gap: 2.5 },
-      { type: "dash", count: 5, gap: 2.7 },
-    ],
-  ],
-  2: [
-    [{ type: "ink", count: 5, gap: 4 }],
-    [
-      { type: "ink", count: 4, gap: 3.4 },
-      { type: "dash", count: 3, gap: 3.2 },
-    ],
-    [
-      { type: "shell", count: 2, gap: 5 },
-      { type: "ink", count: 5, gap: 3 },
-    ],
-    [{ type: "dash", count: 7, gap: 2.4 }],
-    [
-      { type: "shell", count: 3, gap: 4.2 },
-      { type: "dash", count: 4, gap: 2.6 },
-    ],
-    [
-      { type: "ink", count: 6, gap: 2.4 },
-      { type: "dash", count: 5, gap: 2.2 },
-    ],
-    [
-      { type: "shell", count: 4, gap: 3.4 },
-      { type: "dash", count: 6, gap: 2 },
-      { type: "ink", count: 4, gap: 2.2 },
-    ],
-  ],
-  3: [
-    [
-      { type: "ink", count: 5, gap: 3.2 },
-      { type: "dash", count: 3, gap: 2.6 },
-    ],
-    [
-      { type: "shell", count: 3, gap: 4 },
-      { type: "dash", count: 4, gap: 2.2 },
-    ],
-    [{ type: "dash", count: 8, gap: 1.8 }],
-    [
-      { type: "shell", count: 4, gap: 3.2 },
-      { type: "ink", count: 6, gap: 2 },
-    ],
-    [
-      { type: "dash", count: 6, gap: 1.7 },
-      { type: "shell", count: 3, gap: 3 },
-    ],
-    [
-      { type: "ink", count: 8, gap: 1.8 },
-      { type: "dash", count: 6, gap: 1.6 },
-    ],
-    [
-      { type: "shell", count: 5, gap: 2.8 },
-      { type: "dash", count: 6, gap: 1.5 },
-    ],
-    [
-      { type: "ink", count: 6, gap: 1.6 },
-      { type: "shell", count: 4, gap: 2.4 },
-      { type: "dash", count: 6, gap: 1.4 },
-    ],
-  ],
+export type BattleSetup = {
+  waves: WaveGroup[][];
+  sun: number;
+  quizInterval: number;
+  prep: number;
+  boss: boolean;
+  plantUnit: number;
 };
-
-const STAGE_SUN: Record<StageId, number> = { 1: 225, 2: 175, 3: 125 };
-const STAGE_QUIZ: Record<StageId, number> = { 1: 20, 2: 17, 3: 15 };
 
 export type Plant = {
   id: number;
@@ -171,7 +102,9 @@ type Spawn = { t: number; type: EnemyType; row: number; done: boolean };
 export type Fx = "mower" | "boom" | "leak" | "win" | "lose";
 
 export type Sim = {
-  stage: StageId;
+  plantUnit: number;
+  boss: boolean;
+  waves: WaveGroup[][];
   time: number;
   sun: number;
   hearts: number;
@@ -206,7 +139,7 @@ function nid(sim: Sim) {
   return sim.nextId;
 }
 
-function schedule(groups: Group[], rowOffset: number): Spawn[] {
+function schedule(groups: WaveGroup[], rowOffset: number): Spawn[] {
   let t = 0.35;
   let i = 0;
   const spawns: Spawn[] = [];
@@ -220,12 +153,14 @@ function schedule(groups: Group[], rowOffset: number): Spawn[] {
   return spawns;
 }
 
-export function createSim(stage: StageId): Sim {
+export function createSim(setup: BattleSetup): Sim {
   const recharge = { sun: 0, pea: 0, nut: 0, frost: 0, twin: 0, burst: 0 };
   return {
-    stage,
+    plantUnit: setup.plantUnit,
+    boss: setup.boss,
+    waves: setup.waves,
     time: 0,
-    sun: STAGE_SUN[stage],
+    sun: setup.sun,
     hearts: 5,
     plants: [],
     enemies: [],
@@ -238,12 +173,12 @@ export function createSim(stage: StageId): Sim {
     recharge,
     spawns: [],
     waiting: true,
-    prep: stage === 1 ? 12 : stage === 2 ? 10 : 9,
+    prep: setup.prep,
     wave: 0,
-    waveCount: WAVES[stage].length,
+    waveCount: setup.waves.length,
     over: null,
     quizTimer: 8,
-    quizInterval: STAGE_QUIZ[stage],
+    quizInterval: setup.quizInterval,
     quizArmed: false,
     sky: 6.5,
     waveClock: 0,
@@ -286,15 +221,16 @@ function explode(sim: Sim, p: Plant, events: Fx[]) {
   p.alive = false;
   sim.shake = Math.max(sim.shake, 0.45);
   burstSparks(sim, cx, cy, "#e25b4a", 18);
-  addFloat(sim, cx, cy, "爆！", "#c94b46");
+  addFloat(sim, cx, cy, t("floatBoom"), "#c94b46");
   events.push("boom");
 }
 
 function launch(sim: Sim) {
   if (sim.wave >= sim.waveCount) return false;
-  const groups = WAVES[sim.stage][sim.wave]!;
+  const groups = sim.waves[sim.wave];
+  if (!groups) return false;
   const spawns = schedule(groups, sim.wave);
-  if (sim.stage === 3 && sim.wave === sim.waveCount - 1) {
+  if (sim.boss && sim.wave === sim.waveCount - 1) {
     const last = spawns[spawns.length - 1]?.t ?? 1;
     spawns.push({ t: last + 2, type: "boss", row: 2, done: false });
   }
@@ -308,23 +244,21 @@ function launch(sim: Sim) {
 
 export function forceWave(sim: Sim) {
   if (sim.over || !sim.waiting) return false;
-  if (sim.wave > 0) sim.sun += 25;
-  else sim.sun += 15;
   return launch(sim);
 }
 
 export function tryPlace(sim: Sim, type: PlantType, row: number, col: number): PlaceResult {
-  if (sim.over) return "bad";
+  if (sim.over || type === "sun") return "bad";
   if (row < 0 || col < 0 || row >= ROWS || col >= COLS) return "bad";
   const info = PLANT_INFO[type];
-  if (sim.stage < info.unlock) return "locked";
+  if (sim.plantUnit < info.unlock) return "locked";
   if (sim.plants.some((p) => p.alive && p.row === row && p.col === col)) return "occupied";
   if (sim.recharge[type] > 0) return "cooldown";
   if (sim.sun < info.cost) return "sun";
   sim.sun -= info.cost;
   sim.recharge[type] = info.recharge;
   const fuse = type === "burst" ? 0.85 : 0;
-  const cd = type === "sun" ? 5 : SHOOT[type] ? 0.35 : 0;
+  const cd = SHOOT[type] ? 0.35 : 0;
   sim.plants.push({
     id: nid(sim),
     type,
@@ -410,44 +344,11 @@ export function stepSim(sim: Sim, dt: number): { quiz: boolean; events: Fx[] } {
     }
   }
 
-  sim.sky -= dt;
-  if (sim.sky <= 0) {
-    sim.sky = 8 + Math.random() * 3.5;
-    const landRow = Math.floor(Math.random() * ROWS);
-    sim.drops.push({
-      id: nid(sim),
-      x: 0.4 + Math.random() * (COLS - 0.8),
-      y: -0.4,
-      vy: 0.85,
-      land: landRow + 0.42,
-      value: 25,
-      life: 8,
-      alive: true,
-    });
-  }
-
   for (const p of sim.plants) {
     if (!p.alive) continue;
     if (p.type === "burst") {
       p.fuse -= dt;
       if (p.fuse <= 0) explode(sim, p, events);
-      continue;
-    }
-    if (p.type === "sun") {
-      p.cd -= dt;
-      if (p.cd <= 0) {
-        p.cd = 8.5;
-        sim.drops.push({
-          id: nid(sim),
-          x: p.col + 0.55,
-          y: p.row + 0.35,
-          vy: 0,
-          land: p.row + 0.35,
-          value: 25,
-          life: 7.5,
-          alive: true,
-        });
-      }
       continue;
     }
     const shot = SHOOT[p.type];
@@ -592,7 +493,7 @@ function leak(sim: Sim, e: Enemy, events: Fx[]) {
   if (sim.over) return;
   sim.hearts -= 1;
   sim.shake = Math.max(sim.shake, 0.5);
-  addFloat(sim, 0.2, e.row + 0.4, "漏了", "#c94b46");
+  addFloat(sim, 0.2, e.row + 0.4, t("floatLeak"), "#c94b46");
   events.push("leak");
   if (sim.hearts <= 0) {
     sim.hearts = 0;

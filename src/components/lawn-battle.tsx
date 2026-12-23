@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Heart, Pause, Shovel, Sun, Volume2 } from "lucide-react";
-import {
-  answerMatches,
-  makeQuestion,
-  type Question,
-  type Word,
-} from "@/game/curriculum";
+import { LocaleSwitch } from "@/components/locale-switch";
+import { answerMatches, clozeExplainEn, makeGateQuestion, makeSpell, makeWordCloze, spokenLine, type Question, type Word } from "@/game/curriculum";
+import { rateStars } from "@/game/campaign";
+import { t, useLocale, getLocale } from "@/game/locale";
+import { recordClip } from "@/game/mic";
+import { scoreReading } from "@/game/score-speech";
 import {
   COLS,
   PLANT_INFO,
@@ -19,14 +19,22 @@ import {
   resetQuiz,
   stepSim,
   tryPlace,
+  type BattleSetup,
   type Fx,
   type PlantType,
   type Sim,
-  type StageId,
 } from "@/game/engine";
 import { playCue, speak, tone, unlockSound } from "@/game/sound";
 
-const ORDER: PlantType[] = ["sun", "pea", "nut", "frost", "twin", "burst"];
+const PLANT_LABEL = {
+  pea: "plantPea",
+  nut: "plantNut",
+  frost: "plantFrost",
+  twin: "plantTwin",
+  burst: "plantBurst",
+} as const;
+
+const ORDER = ["pea", "nut", "frost", "twin", "burst"] as const;
 
 const SPRITE: Record<string, string> = {
   sun: "/sprites/sunflower.png",
@@ -43,6 +51,20 @@ const SPRITE: Record<string, string> = {
 };
 
 type Layout = { padL: number; padT: number; cw: number; ch: number; w: number; h: number };
+
+type Voice = {
+  token: number;
+  kind: "word" | "line";
+  target: string;
+  gloss: string;
+  word: string;
+  left: number;
+  status: "rec" | "score" | "done" | "err";
+  score?: number;
+  sun?: number;
+  note?: string;
+  heard?: string;
+};
 
 type Hud = {
   sun: number;
@@ -76,16 +98,24 @@ function loadImages() {
 }
 
 export function LawnBattle({
-  stage,
+  setup,
+  gate,
+  title,
   pool,
   all,
+  records,
+  hasNext,
   onAnswer,
   onWin,
   onExit,
 }: {
-  stage: StageId;
+  setup: BattleSetup;
+  gate: 1 | 2 | 3 | 4;
+  title: string;
   pool: Word[];
   all: Word[];
+  records: boolean;
+  hasNext: boolean;
   onAnswer: (item: {
     key: string;
     en: string;
@@ -95,12 +125,13 @@ export function LawnBattle({
     correct: boolean;
     book?: boolean;
   }) => void;
-  onWin: () => void;
+  onWin: (stars: 1 | 2 | 3) => void;
   onExit: () => void;
 }) {
+  const locale = useLocale();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const simRef = useRef<Sim | null>(null);
-  if (!simRef.current) simRef.current = createSim(stage);
+  if (!simRef.current) simRef.current = createSim(setup);
   const imagesRef = useRef<Map<string, HTMLImageElement> | null>(null);
   if (!imagesRef.current) imagesRef.current = loadImages();
   const layoutRef = useRef<Layout>({ padL: 52, padT: 8, cw: 40, ch: 40, w: 320, h: 220 });
@@ -118,16 +149,32 @@ export function LawnBattle({
   const [phase, setPhase] = useState<"ask" | "wrong" | "right">("ask");
   const [picked, setPicked] = useState<string | null>(null);
   const [spell, setSpell] = useState("");
+  const [left, setLeft] = useState(5);
+  const [noteLeft, setNoteLeft] = useState(5);
+  const [voice, setVoice] = useState<Voice | null>(null);
   const [run, setRun] = useState({ asked: 0, right: 0, wrongs: [] as { en: string; cn: string; pos: string }[] });
+  const [earned, setEarned] = useState<0 | 1 | 2 | 3>(0);
   const closeTimer = useRef<number>(0);
+  const settledRef = useRef(false);
+  const deadlineRef = useRef(0);
+  const noteEndRef = useRef(0);
+  const phaseRef = useRef(phase);
+  const voiceRef = useRef<Voice | null>(null);
+  const quizTickRef = useRef<(now: number) => void>(() => {});
+  const runRef = useRef(run);
+  const onWinRef = useRef(onWin);
+  const spellTurnRef = useRef(true);
+  onWinRef.current = onWin;
+  phaseRef.current = phase;
+  voiceRef.current = voice;
 
   useEffect(() => {
     toolRef.current = tool;
   }, [tool]);
 
   useEffect(() => {
-    pausedRef.current = paused || quiz !== null;
-  }, [paused, quiz]);
+    pausedRef.current = paused || quiz !== null || voice !== null;
+  }, [paused, quiz, voice]);
 
   useEffect(() => {
     reduceRef.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -158,6 +205,7 @@ export function LawnBattle({
         acc = 0;
       }
       draw(canvas, sim, images, layoutRef.current, hoverRef.current, toolRef.current, now / 1000, reduceRef.current);
+      quizTickRef.current(now);
       frames += 1;
       const key = `${sim.sun}|${sim.hearts}|${sim.wave}|${sim.waiting ? 1 : 0}|${Math.ceil(sim.prep)}|${sim.over ?? ""}`;
       if (key !== lastSnap || frames % 8 === 0) {
@@ -194,25 +242,76 @@ export function LawnBattle({
     };
     // openQuiz closes over latest pool via ref set below
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stage]);
+  }, [gate]);
 
   const openQuizRef = useRef<() => void>(() => {});
   openQuizRef.current = () => {
     openQuiz();
   };
 
-  function openQuiz() {
+  function present(q: Question) {
     const sim = simRef.current;
-    if (!sim || sim.over || quizRef.current) return;
+    if (!sim || sim.over || quizRef.current || voiceRef.current) return;
     pausedRef.current = true;
-    const q = makeQuestion(stage, pool, all, recentRef.current);
-    recentRef.current = [...recentRef.current, q.wordKey].slice(-12);
+    settledRef.current = false;
+    deadlineRef.current = performance.now() + 5000;
+    setLeft(5);
     quizRef.current = q;
     setQuiz(q);
     setPhase("ask");
     setPicked(null);
     setSpell("");
     if (q.kind === "mc" && q.pos !== "语法") speak(q.speak);
+  }
+
+  function openQuiz() {
+    const sim = simRef.current;
+    if (!sim || sim.over || quizRef.current || voiceRef.current) return;
+    const q = makeGateQuestion(gate, pool, all, recentRef.current, spellTurnRef.current);
+    if (gate === 4) spellTurnRef.current = !spellTurnRef.current;
+    if (!q) return;
+    recentRef.current = [...recentRef.current, q.wordKey].slice(-12);
+    present(q);
+  }
+
+  function openSpell() {
+    const sim = simRef.current;
+    if (!sim || sim.over || quizRef.current || voiceRef.current) return;
+    const q = makeSpell(pool, recentRef.current);
+    if (!q) return;
+    recentRef.current = [...recentRef.current, q.wordKey].slice(-12);
+    present(q);
+  }
+
+  function openCloze() {
+    const sim = simRef.current;
+    if (!sim || sim.over || quizRef.current || voiceRef.current) return;
+    const q = makeWordCloze(pool, all, recentRef.current);
+    if (!q) return;
+    recentRef.current = [...recentRef.current, q.wordKey].slice(-12);
+    present(q);
+  }
+
+  function beginVoice(kind: "word" | "line") {
+    const sim = simRef.current;
+    if (!sim || sim.over || quizRef.current || voiceRef.current) return;
+    const news = pool.filter((word) => !word.review);
+    const src = news.length ? news : pool;
+    if (!src.length) return;
+    const word = src[Math.floor(Math.random() * src.length)]!;
+    const target = kind === "word" ? word.en : spokenLine(word.en, word.pos).full;
+    const next: Voice = {
+      token: performance.now(),
+      kind,
+      target,
+      gloss: `${word.cn}`,
+      word: word.en,
+      left: 5,
+      status: "rec",
+    };
+    voiceRef.current = next;
+    pausedRef.current = true;
+    setVoice(next);
   }
 
   const quizRef = useRef<Question | null>(null);
@@ -225,7 +324,11 @@ export function LawnBattle({
       playCue("win");
       if (!wonRef.current) {
         wonRef.current = true;
-        onWin();
+        const tally = runRef.current;
+        const live = simRef.current;
+        const stars = rateStars(live?.hearts ?? 5, tally.right, tally.asked);
+        setEarned(stars);
+        onWinRef.current(stars);
       }
     } else if (ev === "lose") playCue("lose");
     else if (ev === "boom") playCue("boom");
@@ -244,6 +347,8 @@ export function LawnBattle({
   }, []);
 
   function finishQuiz(correct: boolean, q: Question) {
+    if (settledRef.current) return;
+    settledRef.current = true;
     onAnswer({
       key: q.wordKey,
       en: q.en,
@@ -253,13 +358,16 @@ export function LawnBattle({
       correct,
       book: q.pos !== "语法",
     });
-    setRun((r) => ({
-      asked: r.asked + 1,
-      right: r.right + (correct ? 1 : 0),
+    const prev = runRef.current;
+    const next = {
+      asked: prev.asked + 1,
+      right: prev.right + (correct ? 1 : 0),
       wrongs: correct
-        ? r.wrongs
-        : [...r.wrongs, { en: q.en, cn: q.pos === "语法" ? q.explain : q.cn, pos: q.pos }].slice(-8),
-    }));
+        ? prev.wrongs
+        : [...prev.wrongs, { en: q.en, cn: q.pos === "语法" ? q.explain : q.cn, pos: q.pos }].slice(-8),
+    };
+    runRef.current = next;
+    setRun(next);
     const sim = simRef.current;
     if (!sim) return;
     if (correct) {
@@ -271,6 +379,8 @@ export function LawnBattle({
     } else {
       playCue("bad");
       speak(q.speak);
+      noteEndRef.current = performance.now() + 5000;
+      setNoteLeft(5);
       setPhase("wrong");
     }
   }
@@ -281,8 +391,111 @@ export function LawnBattle({
     quizRef.current = null;
     setQuiz(null);
     setPhase("ask");
-    if (!paused) pausedRef.current = false;
+    if (!paused && !voiceRef.current) pausedRef.current = false;
   }
+
+  quizTickRef.current = (now: number) => {
+    const q = quizRef.current;
+    if (!q) return;
+    if (phaseRef.current === "ask") {
+      const remain = Math.max(0, (deadlineRef.current - now) / 1000);
+      setLeft((prev) => (Math.abs(prev - remain) >= 0.2 ? remain : prev));
+      if (remain <= 0 && !settledRef.current) finishQuiz(false, q);
+      return;
+    }
+    if (phaseRef.current === "wrong" && noteEndRef.current) {
+      const remain = Math.max(0, (noteEndRef.current - now) / 1000);
+      setNoteLeft((prev) => (Math.abs(prev - remain) >= 0.2 ? remain : prev));
+      if (remain <= 0) closeQuiz();
+    }
+  };
+
+  useEffect(() => {
+    if (!quiz || phase !== "ask") return;
+    const id = window.setInterval(() => {
+      const remain = Math.max(0, (deadlineRef.current - performance.now()) / 1000);
+      setLeft(remain);
+      const q = quizRef.current;
+      if (remain <= 0 && phaseRef.current === "ask" && q && !settledRef.current) finishQuiz(false, q);
+    }, 100);
+    return () => window.clearInterval(id);
+  }, [quiz, phase]);
+
+  useEffect(() => {
+    if (!quiz || phase !== "wrong") return;
+    const end = performance.now() + 5000;
+    setNoteLeft(5);
+    const id = window.setInterval(() => {
+      const remain = Math.max(0, (end - performance.now()) / 1000);
+      setNoteLeft(remain);
+      if (remain <= 0) closeQuiz();
+    }, 100);
+    return () => window.clearInterval(id);
+  }, [quiz, phase]);
+
+  useEffect(() => {
+    if (!voice || voice.status !== "rec") return;
+    const token = voice.token;
+    const target = voice.target;
+    const word = voice.word;
+    const started = performance.now();
+    const clip = recordClip(5000);
+    const tick = window.setInterval(() => {
+      const remain = Math.max(0, 5 - (performance.now() - started) / 1000);
+      setVoice((current) => (current && current.token === token && current.status === "rec" ? { ...current, left: remain } : current));
+    }, 100);
+    let cancel = false;
+    void clip.promise.then(async (result) => {
+      if (cancel || voiceRef.current?.token !== token) return;
+      window.clearInterval(tick);
+      if ("error" in result) {
+        const note = result.error === "empty" ? t("quiet") : t("micNeed");
+        setVoice((current) => (current && current.token === token ? { ...current, status: "err", note, left: 0 } : current));
+        return;
+      }
+      setVoice((current) => (current && current.token === token ? { ...current, status: "score", left: 0 } : current));
+      try {
+        const scored = await scoreReading({
+          data: { audioBase64: result.base64, mime: result.mime, target, keyterm: word, locale: getLocale() },
+        });
+        if (cancel || voiceRef.current?.token !== token) return;
+        if (!scored.ok) {
+          setVoice((current) => (current && current.token === token ? { ...current, status: "err", note: t("aiDown") } : current));
+          return;
+        }
+        const sim = simRef.current;
+        if (sim && scored.sun > 0) {
+          addSun(sim, scored.sun, 1, 0.2);
+          playCue("ok");
+          setHud(snap(sim));
+        } else playCue("bad");
+        setVoice((current) =>
+          current && current.token === token
+            ? { ...current, status: "done", score: scored.score, sun: scored.sun, heard: scored.heard, note: scored.note }
+            : current,
+        );
+      } catch {
+        if (!cancel) setVoice((current) => (current && current.token === token ? { ...current, status: "err", note: t("aiDown") } : current));
+      }
+    });
+    return () => {
+      cancel = true;
+      clip.stop();
+      window.clearInterval(tick);
+    };
+  }, [voice?.token]);
+
+  useEffect(() => {
+    if (!voice || (voice.status !== "done" && voice.status !== "err")) return;
+    const token = voice.token;
+    const id = window.setTimeout(() => {
+      if (voiceRef.current?.token !== token) return;
+      voiceRef.current = null;
+      setVoice(null);
+      if (!paused && !quizRef.current) pausedRef.current = false;
+    }, 2200);
+    return () => window.clearTimeout(id);
+  }, [voice?.token, voice?.status, paused]);
 
   function choose(id: string) {
     if (!quiz || quiz.kind !== "mc" || phase !== "ask") return;
@@ -298,7 +511,7 @@ export function LawnBattle({
   function onPointer(kind: "down" | "move", clientX: number, clientY: number) {
     const canvas = canvasRef.current;
     const sim = simRef.current;
-    if (!canvas || !sim || quiz || paused || sim.over) return;
+    if (!canvas || !sim || quiz || voice || paused || sim.over) return;
     const rect = canvas.getBoundingClientRect();
     const px = clientX - rect.left;
     const py = clientY - rect.top;
@@ -326,14 +539,24 @@ export function LawnBattle({
     if (result === "ok") {
       playCue("plant");
       setHud(snap(sim));
-    } else if (result === "sun") addFloat(sim, col + 0.5, row + 0.3, "阳光不够", "#c94b46");
-    else if (result === "cooldown") addFloat(sim, col + 0.5, row + 0.3, "冷却中", "#8a5a10");
-    else if (result === "occupied") addFloat(sim, col + 0.5, row + 0.3, "这里有植物", "#243028");
-    else if (result === "locked") addFloat(sim, col + 0.5, row + 0.3, "后面的园子解锁", "#243028");
+    } else if (result === "sun") addFloat(sim, col + 0.5, row + 0.3, t("floatSun"), "#c94b46");
+    else if (result === "cooldown") addFloat(sim, col + 0.5, row + 0.3, t("floatCool"), "#8a5a10");
+    else if (result === "occupied") addFloat(sim, col + 0.5, row + 0.3, t("floatTaken"), "#243028");
+    else if (result === "locked") addFloat(sim, col + 0.5, row + 0.3, t("floatLocked", { n: PLANT_INFO[plant].unlock }), "#243028");
   }
 
-  const stageName = stage === 1 ? "晨读园" : stage === 2 ? "午练园" : "夜闯园";
-  const rewardLabel = stage === 3 ? "+40" : "+25";
+  const rewardLabel = gate === 4 ? "+30–40" : gate === 3 ? "+40" : "+25";
+  const note =
+    quiz && quiz.pos === "语法" && locale === "en" ? (clozeExplainEn(quiz.prompt) ?? quiz.explain) : quiz?.explain;
+  const quizSub = !quiz
+    ? ""
+    : quiz.wordKey.startsWith("cloze|")
+      ? `${t("clozeSub")} · Unit ${quiz.unit}`
+      : quiz.pos === "语法"
+        ? `Unit ${quiz.unit} · ${t("grammar")}`
+        : quiz.kind === "spell"
+          ? `${quiz.pos} · Unit ${quiz.unit} · ${t("typeEn")}`
+          : quiz.sub;
 
   return (
     <div className="fixed inset-0 z-10 flex flex-col bg-meadow-deep text-cream" onPointerDown={unlockSound}>
@@ -342,7 +565,7 @@ export function LawnBattle({
           <Sun className="size-4 text-gold-deep" aria-hidden />
           <span className="min-w-8 font-display text-lg font-bold">{hud.sun}</span>
         </div>
-        <div className="flex items-center gap-1" aria-label={`还剩 ${hud.hearts} 点家园`}>
+        <div className="flex items-center gap-1" aria-label={t("hearts", { n: hud.hearts })}>
           {Array.from({ length: 5 }, (_, i) => (
             <Heart
               key={i}
@@ -352,10 +575,10 @@ export function LawnBattle({
           ))}
         </div>
         <div className="ml-auto text-right text-sm">
-          <div className="font-display text-base font-bold">{stageName}</div>
+          <div className="font-display text-base font-bold">{title}</div>
           <div className="text-cream/80">
-            {hud.wave === 0 ? "准备" : `第 ${hud.wave} / ${hud.waveCount} 波`}
-            {hud.waiting && hud.wave > 0 ? ` · ${Math.ceil(hud.prep)} 秒` : ""}
+            {hud.wave === 0 ? t("prep") : t("wave", { n: hud.wave, total: hud.waveCount })}
+            {hud.waiting && hud.wave > 0 ? ` · ${t("secs", { n: Math.ceil(hud.prep) })}` : ""}
           </div>
         </div>
         <button
@@ -365,10 +588,11 @@ export function LawnBattle({
             setPaused(true);
             pausedRef.current = true;
           }}
-          aria-label="暂停"
+          aria-label={t("pause")}
         >
           <Pause className="size-5" />
         </button>
+        <LocaleSwitch />
       </header>
 
       <div className="relative min-h-0 flex-1 px-2">
@@ -395,7 +619,7 @@ export function LawnBattle({
               }
             }}
           >
-            {hud.wave === 0 ? "开始出波 +15" : "提前出波 +25"}
+            {hud.wave === 0 ? t("startWave") : t("rushWave")}
           </button>
         )}
       </div>
@@ -405,7 +629,7 @@ export function LawnBattle({
           type="button"
           className={`grid w-14 shrink-0 place-items-center rounded-2xl border ${tool.shovel ? "border-gold bg-gold text-ink" : "border-cream/20 bg-cream/10 text-cream"}`}
           onClick={() => setTool({ plant: null, shovel: true })}
-          aria-label="铲子，铲掉植物"
+          aria-label={t("shovel")}
           aria-pressed={tool.shovel}
         >
           <Shovel className="size-5" />
@@ -413,7 +637,7 @@ export function LawnBattle({
         <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto pb-1">
           {ORDER.map((type, index) => {
             const info = PLANT_INFO[type];
-            const locked = stage < info.unlock;
+            const locked = setup.plantUnit < info.unlock;
             const left = hud.recharge[type];
             const poor = hud.sun < info.cost;
             const on = tool.plant === type && !tool.shovel;
@@ -428,7 +652,7 @@ export function LawnBattle({
               >
                 <img src={SPRITE[type]} alt="" className="absolute right-0.5 bottom-4 size-10 object-contain" />
                 <span className="absolute top-1 left-1.5 text-[10px] opacity-70">{index + 1}</span>
-                <span className="absolute bottom-5 left-1.5 text-xs font-bold">{info.name}</span>
+                <span className="absolute bottom-5 left-1.5 text-xs font-bold">{t(PLANT_LABEL[type])}</span>
                 <span className={`absolute bottom-1 left-1.5 text-[10px] font-bold ${on ? "text-gold-deep" : "text-gold"}`}>{info.cost}</span>
                 {left > 0 && (
                   <span
@@ -436,7 +660,7 @@ export function LawnBattle({
                     style={{ height: `${Math.min(100, (left / info.recharge) * 100)}%` }}
                   />
                 )}
-                {locked && <span className="absolute inset-0 grid place-items-center bg-ink/55 text-xs">未解锁</span>}
+                {locked && <span className="absolute inset-0 grid place-items-center bg-ink/55 text-xs">{t("locked")}</span>}
               </button>
             );
           })}
@@ -449,29 +673,78 @@ export function LawnBattle({
             openQuiz();
           }}
         >
-          答题
+          {t("answer")}
           <span className="block text-xs font-semibold">{rewardLabel}</span>
         </button>
       </div>
-      <p className="px-3 pt-1 pb-3 text-center text-xs text-cream/75">
-        先点卡片再点草坪。日芽产阳光，豆荚打本行，栗壳挡路。答对才有阳光，答错要看讲解。
-      </p>
+      <p className="px-3 pt-1 text-center text-xs text-cream/75">{t("hint")}</p>
+      <div className="grid grid-cols-2 gap-2 px-2 pt-2 pb-3 sm:grid-cols-4">
+        <button
+          type="button"
+          className="min-h-11 rounded-2xl bg-gold text-sm font-bold text-ink"
+          onClick={() => {
+            unlockSound();
+            openSpell();
+          }}
+        >
+          {t("spellBtn")}
+          <span className="block text-[10px] font-semibold">+40</span>
+        </button>
+        <button
+          type="button"
+          className="min-h-11 rounded-2xl bg-cream/15 text-sm font-bold text-cream"
+          onClick={() => {
+            unlockSound();
+            beginVoice("word");
+          }}
+        >
+          {t("readWord")}
+        </button>
+        <button
+          type="button"
+          className="min-h-11 rounded-2xl bg-cream/15 text-sm font-bold text-cream"
+          onClick={() => {
+            unlockSound();
+            beginVoice("line");
+          }}
+        >
+          {t("readLine")}
+        </button>
+        <button
+          type="button"
+          className="min-h-11 rounded-2xl bg-gold text-sm font-bold text-ink"
+          onClick={() => {
+            unlockSound();
+            openCloze();
+          }}
+        >
+          {t("clozeBtn")}
+        </button>
+      </div>
 
       {quiz && (
         <div className="absolute inset-0 z-20 flex items-end justify-center bg-ink/55 p-3 sm:items-center">
           <div className="w-full max-w-lg rounded-3xl bg-cream p-4 text-ink shadow-xl">
             <div className="mb-2 flex items-center justify-between gap-2">
-              <p className="text-sm text-muted">{quiz.sub}</p>
+              <p className="text-sm text-muted">{quizSub}</p>
               <button
                 type="button"
                 className="inline-flex min-h-11 items-center gap-1 rounded-full bg-leaf px-3 text-sm font-bold text-meadow"
                 onClick={() => speak(quiz.speak)}
               >
                 <Volume2 className="size-4" />
-                听发音
+                {t("listen")}
               </button>
             </div>
             <p className="font-display text-3xl leading-tight font-bold text-balance">{quiz.prompt}</p>
+            {phase === "ask" && (
+              <div className="mt-3">
+                <div className="h-1.5 overflow-hidden rounded-full bg-line">
+                  <div className="h-full rounded-full bg-gold" style={{ width: `${Math.max(0, (left / 5) * 100)}%` }} />
+                </div>
+                <p className="mt-1 text-xs font-bold text-muted">{t("answerLimit", { n: Math.ceil(left) })}</p>
+              </div>
+            )}
             {quiz.kind === "mc" ? (
               <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {quiz.choices.map((c) => {
@@ -507,28 +780,60 @@ export function LawnBattle({
                   value={spell}
                   disabled={phase !== "ask"}
                   onChange={(e) => setSpell(e.target.value)}
-                  placeholder="输入英文"
+                  placeholder={t("placeholder")}
                   className="min-h-12 flex-1 rounded-2xl border border-line bg-cream-2 px-3 text-lg outline-none focus:border-meadow"
                   autoCapitalize="off"
                   autoCorrect="off"
                   spellCheck={false}
                 />
                 <button type="submit" disabled={phase !== "ask"} className="min-h-12 rounded-2xl bg-meadow px-4 font-bold text-cream">
-                  确认
+                  {t("confirm")}
                 </button>
               </form>
             )}
             {phase === "wrong" && (
               <div className="mt-3 rounded-2xl bg-berry/10 p-3">
-                <p className="font-bold text-berry">这题没有阳光</p>
-                <p className="mt-1 text-base">{quiz.explain}</p>
-                <p className="mt-2 text-sm text-muted">记住它，下次阳光会更稳。</p>
+                <p className="font-bold text-berry">{t("noSun")}</p>
+                <p className="mt-1 text-base">{note}</p>
+                <p className="mt-2 text-sm text-muted">{t("remember")}</p>
                 <button type="button" className="mt-3 min-h-11 w-full rounded-full bg-ink font-bold text-cream" onClick={closeQuiz}>
-                  听懂了，继续守园
+                  {t("gotIt")} · {t("autoClose", { n: Math.ceil(noteLeft) })}
                 </button>
               </div>
             )}
-            {phase === "right" && <p className="mt-3 font-bold text-meadow">答对了，阳光 +{quiz.reward}</p>}
+            {phase === "right" && <p className="mt-3 font-bold text-meadow">{t("right", { n: quiz.reward })}</p>}
+          </div>
+        </div>
+      )}
+
+      {voice && (
+        <div className="absolute inset-0 z-20 flex items-end justify-center bg-ink/55 p-3 sm:items-center">
+          <div className="w-full max-w-lg rounded-3xl bg-cream p-4 text-ink shadow-xl">
+            <p className="text-sm text-muted">{voice.kind === "word" ? t("readWord") : t("readLine")}</p>
+            <p className="mt-1 font-display text-3xl leading-tight font-bold text-balance">{voice.target}</p>
+            <p className="mt-1 text-sm text-muted">{voice.gloss}</p>
+            {voice.status === "rec" && (
+              <div className="mt-3">
+                <div className="h-1.5 overflow-hidden rounded-full bg-line">
+                  <div className="h-full rounded-full bg-berry" style={{ width: `${Math.max(0, (voice.left / 5) * 100)}%` }} />
+                </div>
+                <p className="mt-1 text-sm font-bold text-berry">{t("rec")} · {Math.ceil(voice.left)}s</p>
+                <p className="mt-2 text-xs text-muted">{t("ladder")}</p>
+              </div>
+            )}
+            {voice.status === "score" && <p className="mt-3 font-bold text-meadow">{t("scoring")}</p>}
+            {voice.status === "done" && (
+              <div className="mt-3">
+                <p className="font-bold text-meadow">
+                  {(voice.sun ?? 0) > 0
+                    ? t("scoreLine", { score: voice.score ?? 0, sun: voice.sun ?? 0 })
+                    : t("noSunVoice", { score: voice.score ?? 0 })}
+                </p>
+                {voice.heard ? <p className="mt-1 text-sm text-muted">{t("heard", { text: voice.heard })}</p> : null}
+                {voice.note ? <p className="mt-1 text-sm">{voice.note}</p> : null}
+              </div>
+            )}
+            {voice.status === "err" && <p className="mt-3 font-bold text-berry">{voice.note}</p>}
           </div>
         </div>
       )}
@@ -536,11 +841,11 @@ export function LawnBattle({
       {paused && !hud.over && (
         <div className="absolute inset-0 z-30 grid place-items-center bg-ink/60 p-4">
           <div className="w-full max-w-sm rounded-3xl bg-cream p-5 text-ink">
-            <h2 className="font-display text-3xl font-bold">暂停</h2>
+            <h2 className="font-display text-3xl font-bold">{t("pauseTitle")}</h2>
             <ul className="mt-3 space-y-1 text-sm text-muted">
-              <li>墨虫普通，跳虫很快，壳虫很厚。</li>
-              <li>每行一把割草机，用过就没了。</li>
-              <li>家园被突破 5 次就失败。</li>
+              <li>{t("tip1")}</li>
+              <li>{t("tip2")}</li>
+              <li>{t("tip3")}</li>
             </ul>
             <button
               type="button"
@@ -550,10 +855,10 @@ export function LawnBattle({
                 pausedRef.current = quizRef.current !== null;
               }}
             >
-              继续
+              {t("resume")}
             </button>
             <button type="button" className="mt-2 min-h-11 w-full rounded-full text-muted" onClick={onExit}>
-              回草坪
+              {t("home")}
             </button>
           </div>
         </div>
@@ -562,16 +867,29 @@ export function LawnBattle({
       {hud.over && (
         <div className="absolute inset-0 z-30 grid place-items-center bg-ink/60 p-4">
           <div className="w-full max-w-sm rounded-3xl bg-cream p-5 text-ink">
-            <h2 className="font-display text-3xl font-bold">{hud.over === "win" ? "草坪守住了" : "墨虫进家了"}</h2>
+            <h2 className="font-display text-3xl font-bold">{hud.over === "win" ? t("win") : t("lose")}</h2>
             <p className="mt-2 text-muted">
-              这一局答对 {run.right} / {run.asked || 0}
-              {run.asked ? `（${Math.round((run.right / run.asked) * 100)}%）` : ""}，消灭 {hud.kills} 只。
+              {t("runLine", {
+                right: run.right,
+                asked: run.asked || 0,
+                pct: run.asked ? ` (${Math.round((run.right / run.asked) * 100)}%)` : "",
+                kills: hud.kills,
+              })}
             </p>
-            {hud.over === "win" && stage < 3 && <p className="mt-2 text-meadow">下一座园子已经打开。</p>}
-            {hud.over === "lose" && <p className="mt-2">错题记在本子上了，再守一次会更容易。</p>}
+            {hud.over === "win" && records && earned > 0 && (
+              <p className="mt-2 font-display text-2xl tracking-widest text-gold-deep">
+                {"★".repeat(earned)}
+                {"☆".repeat(3 - earned)}
+                <span className="ml-2 font-sans text-base font-bold tracking-normal text-ink">{t("thisStars", { n: earned })}</span>
+              </p>
+            )}
+            {hud.over === "win" && records && hasNext && <p className="mt-2 text-meadow">{t("nextOpen")}</p>}
+            {hud.over === "win" && records && !hasNext && <p className="mt-2 text-meadow">{t("campaignDone")}</p>}
+            {hud.over === "win" && !records && <p className="mt-2 text-meadow">{t("practiceDone")}</p>}
+            {hud.over === "lose" && <p className="mt-2">{t("tryAgain")}</p>}
             {run.wrongs.length > 0 && (
               <div className="mt-3 max-h-40 overflow-y-auto rounded-2xl bg-cream-2 p-3 text-sm">
-                <p className="mb-1 font-bold text-berry">本局薄弱词</p>
+                <p className="mb-1 font-bold text-berry">{t("weak")}</p>
                 <ul className="space-y-1">
                   {run.wrongs.map((w, i) => (
                     <li key={i} className="flex justify-between gap-2">
@@ -583,7 +901,7 @@ export function LawnBattle({
               </div>
             )}
             <button type="button" className="mt-4 min-h-11 w-full rounded-full bg-gold font-bold text-ink" onClick={onExit}>
-              回草坪
+              {t("home")}
             </button>
           </div>
         </div>

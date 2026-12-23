@@ -12,6 +12,7 @@ export type UnitInfo = {
   title: string;
   en: string;
   grammar: string;
+  grammarEn: string;
 };
 
 export type Cloze = {
@@ -23,14 +24,14 @@ export type Cloze = {
 };
 
 export const UNITS: UnitInfo[] = [
-  { id: 1, title: "动物朋友", en: "Animal Friends", grammar: "特殊疑问句 · 形容词 · 名词复数" },
-  { id: 2, title: "规则与秩序", en: "No Rules, No Order", grammar: "祈使句 · can / must / have to" },
-  { id: 3, title: "保持健康", en: "Keep Fit", grammar: "物主代词 · 频率副词" },
-  { id: 4, title: "吃得健康", en: "Eat Well", grammar: "选择疑问句 · 可数与不可数" },
-  { id: 5, title: "此时此刻", en: "Here and Now", grammar: "现在进行时" },
-  { id: 6, title: "风雨无阻", en: "Rain or Shine", grammar: "although · because of · 天气" },
-  { id: 7, title: "难忘的一天", en: "A Day to Remember", grammar: "一般过去时 · used to" },
-  { id: 8, title: "从前", en: "Once upon a Time", grammar: "故事里的过去时" },
+  { id: 1, title: "动物朋友", en: "Animal Friends", grammar: "特殊疑问句 · 形容词 · 名词复数", grammarEn: "Wh- questions · adjectives · plural nouns" },
+  { id: 2, title: "规则与秩序", en: "No Rules, No Order", grammar: "祈使句 · can / must / have to", grammarEn: "Imperatives · can / must / have to" },
+  { id: 3, title: "保持健康", en: "Keep Fit", grammar: "物主代词 · 频率副词", grammarEn: "Possessive pronouns · adverbs of frequency" },
+  { id: 4, title: "吃得健康", en: "Eat Well", grammar: "选择疑问句 · 可数与不可数", grammarEn: "Or-questions · countable and uncountable" },
+  { id: 5, title: "此时此刻", en: "Here and Now", grammar: "现在进行时", grammarEn: "Present continuous" },
+  { id: 6, title: "风雨无阻", en: "Rain or Shine", grammar: "although · because of · 天气", grammarEn: "although · because of · weather" },
+  { id: 7, title: "难忘的一天", en: "A Day to Remember", grammar: "一般过去时 · used to", grammarEn: "Simple past · used to" },
+  { id: 8, title: "从前", en: "Once upon a Time", grammar: "故事里的过去时", grammarEn: "Past tense in stories" },
 ];
 
 type Row = [string, string, string];
@@ -699,6 +700,46 @@ export const CLOZES: Cloze[] = [
   { unit: 8, prompt: "____ the end, the duckling became a swan.", answer: "In", choices: ["In", "At", "On", "By"], explain: "in the end 最后。at the end 常接 of。" },
 ];
 
+const CLOZE_EN: Record<string, string> = {
+  "Why ____ you like penguins? — Because they are playful.": "Wh- question: the subject is you, so use the helper do.",
+  "Wolves ____ care of their babies.": "take care of means look after. Wolves is plural, so use take.",
+  "A whale is ____. It is not small.": "huge means very large. It describes the whale.",
+  "Elephants are ____ danger if people cut down the forest.": "in danger means at risk.",
+  "Giraffes have long ____.": "Plural noun: one neck, many necks.",
+  "____ eat snacks in class.": "Negative imperative: Don't + base verb.",
+  "We ____ ____ wear the school uniform on weekdays.": "have to means it is necessary. With we, use have to.",
+  "You ____ be quiet in the hallway.": "must means it is necessary, and it takes a base verb.",
+  "Please ____ ____ your mobile phone in class.": "turn off means switch it off.",
+  "This glove is ____, not hers.": "No noun follows, so use the possessive pronoun mine.",
+  "I ____ ever play baseball. I almost never play it.": "hardly ever means almost never.",
+  "The racket belongs ____ our team.": "belong to means it is owned by.",
+  "She jogs ____ a week: on Monday and Friday.": "twice means two times. once is one time.",
+  "Would you like tea ____ coffee?": "An or-question joins the two choices with or.",
+  "There isn't ____ sugar in the porridge.": "sugar is uncountable, so use much, not many.",
+  "There aren't ____ strawberries left.": "strawberries is a plural count noun, so use many.",
+  "The coffee is ____ hot to drink.": "too … to means so much that you cannot. too hot to drink.",
+  "Look! She ____ skating right now.": "Present continuous: am/is/are + doing. She takes is.",
+  "They are looking forward ____ the festival.": "look forward to means await. Here to is a preposition.",
+  "Can I ____ a message for your mum?": "take a message means pass it on. leave a message means leave one behind.",
+  "He is working ____ a painting at the moment.": "work on means spend time doing something.",
+  "____ it is stormy, we are still glad.": "although means in spite of. Do not pair it with but.",
+  "We stay in ____ ____ the heavy rain.": "because of is followed by a noun. because is followed by a clause.",
+  "It feels ____ on the peak. I need a sweater.": "freezing means extremely cold.",
+  "Lucky ____! The sun is shining.": "Lucky you means you are fortunate.",
+  "We ____ to the museum yesterday.": "yesterday takes the simple past. The past of go is went.",
+  "She ____ ____ live near the old factory.": "used to means it was true in the past, but not now.",
+  "Please ____ ____ this jacket.": "try on means put clothes on to see if they fit.",
+  "I agree ____ you. The trip was special.": "agree with somebody.",
+  "____ upon a time, a fisherman lived by the sea.": "once upon a time opens a story.",
+  "The genie asked him to ____ it free.": "set … free means release.",
+  "Tell the ____. Don't lie.": "tell the truth. truth is a noun.",
+  "____ the end, the duckling became a swan.": "in the end means finally. at the end often takes of.",
+};
+
+export function clozeExplainEn(prompt: string) {
+  return CLOZE_EN[prompt];
+}
+
 export function wordKey(w: Pick<Word, "unit" | "en">) {
   return `${w.unit}|${w.en}`;
 }
@@ -801,7 +842,7 @@ export function makeQuestion(stage: 1 | 2 | 3, pool: Word[], all: Word[], recent
   if (stage === 3 && clozePool.length && Math.random() < 0.42) {
     const c = clozePool[Math.floor(Math.random() * clozePool.length)]!;
     const speak = c.prompt.replace("____", c.answer).replace("____", c.answer);
-    return mcFrom(c.prompt, `Unit ${c.unit} · 语法`, c.answer, c.choices.filter((x) => x !== c.answer), {
+    return mcFrom(c.prompt, `Unit ${c.unit}`, c.answer, c.choices.filter((x) => x !== c.answer), {
       speak,
       explain: c.explain,
       wordKey: `cloze|${c.unit}|${c.answer}|${c.prompt}`,
@@ -847,7 +888,7 @@ export function makeQuestion(stage: 1 | 2 | 3, pool: Word[], all: Word[], recent
   return {
     kind: "spell",
     prompt: word.cn,
-    sub: `${word.pos} · Unit ${word.unit} · 写出英文`,
+    sub: `${word.pos} · Unit ${word.unit}`,
     answer: word.en,
     also: word.also ?? [],
     speak: word.en,
@@ -859,6 +900,102 @@ export function makeQuestion(stage: 1 | 2 | 3, pool: Word[], all: Word[], recent
     unit: word.unit,
     reward: 40,
   };
+}
+
+export function makeSpell(pool: Word[], recent: string[]): Question | null {
+  const news = pool.filter((w) => !w.review);
+  const src = news.length ? news : pool;
+  if (!src.length) return null;
+  const singles = src.filter((w) => !w.en.includes(" "));
+  const bag = singles.length ? singles : src;
+  const fresh = bag.filter((w) => !recent.includes(`spell|${wordKey(w)}`));
+  const pick = fresh.length ? fresh : bag;
+  const word = pick[Math.floor(Math.random() * pick.length)]!;
+  return {
+    kind: "spell",
+    prompt: word.cn,
+    sub: `${word.pos} · Unit ${word.unit}`,
+    answer: word.en,
+    also: word.also ?? [],
+    speak: word.en,
+    explain: `${word.en}  ${word.pos}  ${word.cn}`,
+    wordKey: `spell|${wordKey(word)}`,
+    en: word.en,
+    cn: word.cn,
+    pos: word.pos,
+    unit: word.unit,
+    reward: 40,
+  };
+}
+
+export function makeGateQuestion(
+  gate: 1 | 2 | 3 | 4,
+  pool: Word[],
+  all: Word[],
+  recent: string[],
+  spellTurn: boolean,
+): Question | null {
+  if (!pool.length) return null;
+  if (gate === 1) return makeQuestion(1, pool, all, recent);
+  if (gate === 2) return makeQuestion(2, pool, all, recent);
+  if (gate === 3 || spellTurn) return makeSpell(pool, recent);
+  return makeUnitGrammar(pool, recent) ?? makeWordCloze(pool, all, recent);
+}
+
+function makeUnitGrammar(pool: Word[], recent: string[]): Question | null {
+  const units = new Set(pool.map((w) => w.unit));
+  const owned = CLOZES.filter((c) => units.has(c.unit));
+  if (!owned.length) return null;
+  const fresh = owned.filter((c) => !recent.includes(`gram|${c.unit}|${c.prompt}`));
+  const bag = fresh.length ? fresh : owned;
+  const c = bag[Math.floor(Math.random() * bag.length)]!;
+  const speak = c.prompt.replace("____", c.answer).replace("____", c.answer);
+  return mcFrom(c.prompt, `Unit ${c.unit}`, c.answer, c.choices.filter((x) => x !== c.answer), {
+    speak,
+    explain: c.explain,
+    wordKey: `gram|${c.unit}|${c.prompt}`,
+    en: c.answer,
+    cn: c.explain,
+    pos: "语法",
+    unit: c.unit,
+    reward: 30,
+  });
+}
+
+export function spokenLine(en: string, pos: string) {
+  const p = pos.toLowerCase();
+  let frame = "Look at the \u0000.";
+  if (en.includes(" ") || p.includes("phr")) frame = "Please remember \u0000.";
+  else if (p.startsWith("v")) frame = "They \u0000 after school.";
+  else if (p.startsWith("adj")) frame = "It feels \u0000 today.";
+  else if (p.startsWith("adv")) frame = "Say it \u0000.";
+  else if (p.startsWith("prep") || p.startsWith("conj")) frame = "We use \u0000 here.";
+  else if (p.startsWith("pron")) frame = "This one is \u0000.";
+  return {
+    full: frame.replace("\u0000", en),
+    prompt: frame.replace("\u0000", "____"),
+  };
+}
+
+export function makeWordCloze(pool: Word[], all: Word[], recent: string[]): Question | null {
+  const news = pool.filter((w) => !w.review);
+  const src = news.length ? news : pool;
+  if (!src.length) return null;
+  const fresh = src.filter((w) => !recent.includes(`cloze|${wordKey(w)}`));
+  const bag = fresh.length ? fresh : src;
+  const word = bag[Math.floor(Math.random() * bag.length)]!;
+  const line = spokenLine(word.en, word.pos);
+  const others = all.filter((w) => !w.review && wordKey(w) !== wordKey(word)).map((w) => w.en);
+  return mcFrom(line.prompt, `Unit ${word.unit}`, word.en, others, {
+    speak: line.full,
+    explain: `${word.en}  ${word.pos}  ${word.cn}`,
+    wordKey: `cloze|${wordKey(word)}`,
+    en: word.en,
+    cn: word.cn,
+    pos: word.pos,
+    unit: word.unit,
+    reward: 30,
+  });
 }
 
 export function poolFor(units: number[], includeReview: boolean, wrongOnly: boolean, wrong: Record<string, { miss: number }>) {

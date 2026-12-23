@@ -1,57 +1,317 @@
 import { r as __toESM } from "../_runtime.mjs";
-import { Wt as require_react, y as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
+import { Gt as require_react, y as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { a as Pause, c as Check, i as Shovel, l as BookOpen, o as Lock, r as Sun, s as Heart, t as Volume2 } from "../_libs/lucide-react.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/routes-W_SxAKgz.js
+import { n as TSS_SERVER_FUNCTION, r as getServerFnById, t as createServerFn } from "./ssr.mjs";
+// node_modules/.nitro/vite/services/ssr/assets/routes-Fs_jqvVj.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
+var KEY$1 = "ciya-locale";
+var zh = {
+	appTitle: "词芽草坪",
+	book: "人教版 · 七年级下册",
+	tagline: "五行草坪，五种词芽。墨虫从右边来。阳光只从答题、朗读和填空来。",
+	todayNone: "还没答题",
+	todayScore: "今天 {score}",
+	totalAcc: "累计正确 {n}%",
+	wins: "守住 {n} 次",
+	goal: "今日目标 15 题 · 已答 {n}",
+	pickUnits: "选单元",
+	wrongBook: "错题本",
+	wrongCount: "错题 {n}",
+	back: "返回",
+	wrongEmpty: "还没有错题。去草坪答错的词会留在这里，答对两次就划掉。",
+	missed: "错过 {n} 次",
+	flipHint: "点开看英文，并听读音",
+	reviewBattle: "用错题再守一园",
+	newWords: "{n} 个新词",
+	reviewWords: "附带小学已学词",
+	wrongOnly: "只练错题",
+	hearOne: "听一个词",
+	pickGarden: "选园子",
+	stage1: "晨读园",
+	stage2: "午练园",
+	stage3: "夜闯园",
+	stage1ask: "看英文，选中文",
+	stage2ask: "看中文，选英文",
+	stage3ask: "拼写，外加语法",
+	stage1note: "五行草坪，从容起步",
+	stage2note: "跳虫和壳虫会来",
+	stage3note: "双荚、爆莓，最后是墨团",
+	needMore: "词太少了，再勾一个单元",
+	start: "开始{name} · {n} 词",
+	source: "词表来自《英语七年级下册 · 人教版》。答错不给阳光，要看讲解。",
+	hearts: "还剩 {n} 点家园",
+	prep: "准备",
+	wave: "第 {n} / {total} 波",
+	secs: "{n} 秒",
+	pause: "暂停",
+	startWave: "开始出波",
+	rushWave: "提前出波",
+	shovel: "铲子，铲掉植物",
+	locked: "未解锁",
+	answer: "答题",
+	hint: "先点卡片再点草坪。豆荚打本行，栗壳挡路。阳光不自动掉，答题限时 5 秒。",
+	listen: "听发音",
+	typeEn: "写出英文",
+	grammar: "语法",
+	placeholder: "输入英文",
+	confirm: "确认",
+	noSun: "这题没有阳光",
+	remember: "记住它，下次阳光会更稳。",
+	gotIt: "听懂了，继续守园",
+	right: "答对了，阳光 +{n}",
+	pauseTitle: "暂停",
+	tip1: "墨虫普通，跳虫很快，壳虫很厚。",
+	tip2: "每行一把割草机，用过就没了。",
+	tip3: "家园被突破 5 次就失败。",
+	resume: "继续",
+	home: "回草坪",
+	win: "草坪守住了",
+	lose: "墨虫进家了",
+	runLine: "这一局答对 {right} / {asked}{pct}，消灭 {kills} 只。",
+	nextOpen: "下一座园子已经打开。",
+	tryAgain: "错题记在本子上了，再守一次会更容易。",
+	weak: "本局薄弱词",
+	plantSun: "日芽",
+	plantPea: "豆荚",
+	plantNut: "栗壳",
+	plantFrost: "霜铃",
+	plantTwin: "双荚",
+	plantBurst: "爆莓",
+	floatSun: "阳光不够",
+	floatCool: "冷却中",
+	floatTaken: "这里有植物",
+	floatLocked: "后面的园子解锁",
+	floatBoom: "爆！",
+	floatLeak: "漏了",
+	localeLabel: "界面语言",
+	answerLimit: "限时 {n} 秒",
+	readWord: "读词",
+	readLine: "读句",
+	clozeBtn: "填空",
+	clozeSub: "句子填空",
+	rec: "请对着麦克风读",
+	scoring: "正在打分",
+	heard: "听到：{text}",
+	scoreLine: "{score} 分 · 阳光 +{sun}",
+	noSunVoice: "{score} 分 · 这次没有阳光",
+	micNeed: "麦克风用不了",
+	aiDown: "打分暂时不可用",
+	quiet: "没听到声音",
+	ladder: "90+ 得 40 · 75+ 得 25 · 60+ 得 15 · 40+ 得 8",
+	autoClose: "{n} 秒后继续"
+};
+var en = {
+	appTitle: "Word Sprout Lawn",
+	book: "PEP · Grade 7, Book 2",
+	tagline: "Five rows, five sprouts. Ink-bugs come from the right. Sun comes only from quizzes, reading aloud, and cloze.",
+	todayNone: "Nothing answered yet",
+	todayScore: "Today {score}",
+	totalAcc: "Overall {n}% correct",
+	wins: "Held the lawn {n} times",
+	goal: "Daily goal 15 · answered {n}",
+	pickUnits: "Choose units",
+	wrongBook: "Missed words",
+	wrongCount: "Missed {n}",
+	back: "Back",
+	wrongEmpty: "No misses yet. Words you get wrong on the lawn stay here, and two correct answers clear one.",
+	missed: "Missed {n} times",
+	flipHint: "Tap to see the English and hear it",
+	reviewBattle: "Defend with missed words",
+	newWords: "{n} new words",
+	reviewWords: "Include primary-school words",
+	wrongOnly: "Missed words only",
+	hearOne: "Hear a word",
+	pickGarden: "Choose a garden",
+	stage1: "Morning Garden",
+	stage2: "Noon Garden",
+	stage3: "Night Garden",
+	stage1ask: "See English, pick Chinese",
+	stage2ask: "See Chinese, pick English",
+	stage3ask: "Spelling, plus grammar",
+	stage1note: "Five rows, an easy start",
+	stage2note: "Dashers and shells arrive",
+	stage3note: "Twin pods, burst berries, then the ink boss",
+	needMore: "Too few words. Tick another unit.",
+	start: "Start {name} · {n} words",
+	source: "Words are from PEP Grade 7, Book 2. A wrong answer gives no sun, and shows the note.",
+	hearts: "{n} home points left",
+	prep: "Ready",
+	wave: "Wave {n} / {total}",
+	secs: "{n}s",
+	pause: "Pause",
+	startWave: "Start wave",
+	rushWave: "Call the wave",
+	shovel: "Shovel, dig up a plant",
+	locked: "Locked",
+	answer: "Quiz",
+	hint: "Tap a card, then the lawn. Peas shoot the row, nuts block. Sun does not fall by itself. Quizzes last 5 seconds.",
+	listen: "Listen",
+	typeEn: "Type the English",
+	grammar: "Grammar",
+	placeholder: "Type the English",
+	confirm: "Check",
+	noSun: "No sun for this one",
+	remember: "Keep it. The next sun will come easier.",
+	gotIt: "Got it. Back to the lawn",
+	right: "Correct. Sun +{n}",
+	pauseTitle: "Paused",
+	tip1: "Ink-bugs are ordinary, dashers are fast, shells are thick.",
+	tip2: "Each row has one mower. Once it runs, it is gone.",
+	tip3: "Five breakthroughs and the lawn is lost.",
+	resume: "Resume",
+	home: "Back to the lawn",
+	win: "Lawn held",
+	lose: "The bugs got in",
+	runLine: "This round {right} / {asked} correct{pct}. Defeated {kills}.",
+	nextOpen: "The next garden is open.",
+	tryAgain: "Misses are in the book. Another try will be easier.",
+	weak: "Shaky words this round",
+	plantSun: "Sprout",
+	plantPea: "Pea",
+	plantNut: "Nut",
+	plantFrost: "Frost",
+	plantTwin: "Twin",
+	plantBurst: "Berry",
+	floatSun: "Need sun",
+	floatCool: "Cooling",
+	floatTaken: "Occupied",
+	floatLocked: "Locked",
+	floatBoom: "Boom",
+	floatLeak: "Leak",
+	localeLabel: "Interface language",
+	answerLimit: "{n}s left",
+	readWord: "Read word",
+	readLine: "Read line",
+	clozeBtn: "Cloze",
+	clozeSub: "Sentence cloze",
+	rec: "Read into the mic",
+	scoring: "Scoring",
+	heard: "Heard: {text}",
+	scoreLine: "{score} · sun +{sun}",
+	noSunVoice: "{score} · no sun this time",
+	micNeed: "Microphone unavailable",
+	aiDown: "Scoring is unavailable",
+	quiet: "Nothing heard",
+	ladder: "90+ gives 40 · 75+ gives 25 · 60+ gives 15 · 40+ gives 8",
+	autoClose: "Continuing in {n}s"
+};
+var locale = "zh";
+var listeners = /* @__PURE__ */ new Set();
+function getLocale() {
+	return locale;
+}
+function initLocale() {
+	if (typeof window === "undefined") return;
+	const saved = window.localStorage.getItem(KEY$1);
+	if (saved === "en" || saved === "zh") locale = saved;
+	document.documentElement.lang = locale === "en" ? "en" : "zh-CN";
+}
+function setLocale(next) {
+	locale = next;
+	if (typeof window !== "undefined") {
+		window.localStorage.setItem(KEY$1, next);
+		document.documentElement.lang = next === "en" ? "en" : "zh-CN";
+		document.title = t("appTitle");
+	}
+	listeners.forEach((fn) => fn());
+}
+function subscribeLocale(fn) {
+	listeners.add(fn);
+	return () => {
+		listeners.delete(fn);
+	};
+}
+function useLocale() {
+	const [loc, setLoc] = (0, import_react.useState)(locale);
+	(0, import_react.useEffect)(() => {
+		initLocale();
+		setLoc(getLocale());
+		document.title = t("appTitle");
+		return subscribeLocale(() => setLoc(getLocale()));
+	}, []);
+	return loc;
+}
+function t(key, vars) {
+	let text = (locale === "en" ? en : zh)[key] ?? zh[key];
+	if (vars) for (const [name, value] of Object.entries(vars)) text = text.replaceAll(`{${name}}`, String(value));
+	return text;
+}
+function LocaleSwitch({ tone = "cream" }) {
+	const loc = useLocale();
+	const item = (id, label) => {
+		const on = loc === id;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+			type: "button",
+			"aria-pressed": on,
+			onClick: () => setLocale(id),
+			className: `min-h-9 min-w-11 rounded-full px-2.5 text-sm font-bold ${on ? tone === "cream" ? "bg-gold text-ink" : "bg-meadow text-cream" : tone === "cream" ? "text-cream/80" : "text-muted"}`,
+			children: label
+		});
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: `inline-flex rounded-full p-0.5 ${tone === "cream" ? "bg-cream/15" : "border border-line bg-cream-2"}`,
+		role: "group",
+		"aria-label": t("localeLabel"),
+		children: [item("zh", "中文"), item("en", "EN")]
+	});
+}
 var UNITS = [
 	{
 		id: 1,
 		title: "动物朋友",
 		en: "Animal Friends",
-		grammar: "特殊疑问句 · 形容词 · 名词复数"
+		grammar: "特殊疑问句 · 形容词 · 名词复数",
+		grammarEn: "Wh- questions · adjectives · plural nouns"
 	},
 	{
 		id: 2,
 		title: "规则与秩序",
 		en: "No Rules, No Order",
-		grammar: "祈使句 · can / must / have to"
+		grammar: "祈使句 · can / must / have to",
+		grammarEn: "Imperatives · can / must / have to"
 	},
 	{
 		id: 3,
 		title: "保持健康",
 		en: "Keep Fit",
-		grammar: "物主代词 · 频率副词"
+		grammar: "物主代词 · 频率副词",
+		grammarEn: "Possessive pronouns · adverbs of frequency"
 	},
 	{
 		id: 4,
 		title: "吃得健康",
 		en: "Eat Well",
-		grammar: "选择疑问句 · 可数与不可数"
+		grammar: "选择疑问句 · 可数与不可数",
+		grammarEn: "Or-questions · countable and uncountable"
 	},
 	{
 		id: 5,
 		title: "此时此刻",
 		en: "Here and Now",
-		grammar: "现在进行时"
+		grammar: "现在进行时",
+		grammarEn: "Present continuous"
 	},
 	{
 		id: 6,
 		title: "风雨无阻",
 		en: "Rain or Shine",
-		grammar: "although · because of · 天气"
+		grammar: "although · because of · 天气",
+		grammarEn: "although · because of · weather"
 	},
 	{
 		id: 7,
 		title: "难忘的一天",
 		en: "A Day to Remember",
-		grammar: "一般过去时 · used to"
+		grammar: "一般过去时 · used to",
+		grammarEn: "Simple past · used to"
 	},
 	{
 		id: 8,
 		title: "从前",
 		en: "Once upon a Time",
-		grammar: "故事里的过去时"
+		grammar: "故事里的过去时",
+		grammarEn: "Past tense in stories"
 	}
 ];
 function pack(unit, rows, review = false) {
@@ -3326,6 +3586,44 @@ var CLOZES = [
 		explain: "in the end 最后。at the end 常接 of。"
 	}
 ];
+var CLOZE_EN = {
+	"Why ____ you like penguins? — Because they are playful.": "Wh- question: the subject is you, so use the helper do.",
+	"Wolves ____ care of their babies.": "take care of means look after. Wolves is plural, so use take.",
+	"A whale is ____. It is not small.": "huge means very large. It describes the whale.",
+	"Elephants are ____ danger if people cut down the forest.": "in danger means at risk.",
+	"Giraffes have long ____.": "Plural noun: one neck, many necks.",
+	"____ eat snacks in class.": "Negative imperative: Don't + base verb.",
+	"We ____ ____ wear the school uniform on weekdays.": "have to means it is necessary. With we, use have to.",
+	"You ____ be quiet in the hallway.": "must means it is necessary, and it takes a base verb.",
+	"Please ____ ____ your mobile phone in class.": "turn off means switch it off.",
+	"This glove is ____, not hers.": "No noun follows, so use the possessive pronoun mine.",
+	"I ____ ever play baseball. I almost never play it.": "hardly ever means almost never.",
+	"The racket belongs ____ our team.": "belong to means it is owned by.",
+	"She jogs ____ a week: on Monday and Friday.": "twice means two times. once is one time.",
+	"Would you like tea ____ coffee?": "An or-question joins the two choices with or.",
+	"There isn't ____ sugar in the porridge.": "sugar is uncountable, so use much, not many.",
+	"There aren't ____ strawberries left.": "strawberries is a plural count noun, so use many.",
+	"The coffee is ____ hot to drink.": "too … to means so much that you cannot. too hot to drink.",
+	"Look! She ____ skating right now.": "Present continuous: am/is/are + doing. She takes is.",
+	"They are looking forward ____ the festival.": "look forward to means await. Here to is a preposition.",
+	"Can I ____ a message for your mum?": "take a message means pass it on. leave a message means leave one behind.",
+	"He is working ____ a painting at the moment.": "work on means spend time doing something.",
+	"____ it is stormy, we are still glad.": "although means in spite of. Do not pair it with but.",
+	"We stay in ____ ____ the heavy rain.": "because of is followed by a noun. because is followed by a clause.",
+	"It feels ____ on the peak. I need a sweater.": "freezing means extremely cold.",
+	"Lucky ____! The sun is shining.": "Lucky you means you are fortunate.",
+	"We ____ to the museum yesterday.": "yesterday takes the simple past. The past of go is went.",
+	"She ____ ____ live near the old factory.": "used to means it was true in the past, but not now.",
+	"Please ____ ____ this jacket.": "try on means put clothes on to see if they fit.",
+	"I agree ____ you. The trip was special.": "agree with somebody.",
+	"____ upon a time, a fisherman lived by the sea.": "once upon a time opens a story.",
+	"The genie asked him to ____ it free.": "set … free means release.",
+	"Tell the ____. Don't lie.": "tell the truth. truth is a noun.",
+	"____ the end, the duckling became a swan.": "in the end means finally. at the end often takes of."
+};
+function clozeExplainEn(prompt) {
+	return CLOZE_EN[prompt];
+}
 function wordKey(w) {
 	return `${w.unit}|${w.en}`;
 }
@@ -3380,7 +3678,7 @@ function makeQuestion(stage, pool, all, recent) {
 	if (stage === 3 && clozePool.length && Math.random() < .42) {
 		const c = clozePool[Math.floor(Math.random() * clozePool.length)];
 		const speak = c.prompt.replace("____", c.answer).replace("____", c.answer);
-		return mcFrom(c.prompt, `Unit ${c.unit} · 语法`, c.answer, c.choices.filter((x) => x !== c.answer), {
+		return mcFrom(c.prompt, `Unit ${c.unit}`, c.answer, c.choices.filter((x) => x !== c.answer), {
 			speak,
 			explain: c.explain,
 			wordKey: `cloze|${c.unit}|${c.answer}|${c.prompt}`,
@@ -3419,7 +3717,7 @@ function makeQuestion(stage, pool, all, recent) {
 	return {
 		kind: "spell",
 		prompt: word.cn,
-		sub: `${word.pos} · Unit ${word.unit} · 写出英文`,
+		sub: `${word.pos} · Unit ${word.unit}`,
 		answer: word.en,
 		also: word.also ?? [],
 		speak: word.en,
@@ -3432,6 +3730,40 @@ function makeQuestion(stage, pool, all, recent) {
 		reward: 40
 	};
 }
+function spokenLine(en, pos) {
+	const p = pos.toLowerCase();
+	let frame = "Look at the \0.";
+	if (en.includes(" ") || p.includes("phr")) frame = "Please remember \0.";
+	else if (p.startsWith("v")) frame = "They \0 after school.";
+	else if (p.startsWith("adj")) frame = "It feels \0 today.";
+	else if (p.startsWith("adv")) frame = "Say it \0.";
+	else if (p.startsWith("prep") || p.startsWith("conj")) frame = "We use \0 here.";
+	else if (p.startsWith("pron")) frame = "This one is \0.";
+	return {
+		full: frame.replace("\0", en),
+		prompt: frame.replace("\0", "____")
+	};
+}
+function makeWordCloze(pool, all, recent) {
+	const news = pool.filter((w) => !w.review);
+	const src = news.length ? news : pool;
+	if (!src.length) return null;
+	const fresh = src.filter((w) => !recent.includes(`cloze|${wordKey(w)}`));
+	const bag = fresh.length ? fresh : src;
+	const word = bag[Math.floor(Math.random() * bag.length)];
+	const line = spokenLine(word.en, word.pos);
+	const others = all.filter((w) => !w.review && wordKey(w) !== wordKey(word)).map((w) => w.en);
+	return mcFrom(line.prompt, `Unit ${word.unit}`, word.en, others, {
+		speak: line.full,
+		explain: `${word.en}  ${word.pos}  ${word.cn}`,
+		wordKey: `cloze|${wordKey(word)}`,
+		en: word.en,
+		cn: word.cn,
+		pos: word.pos,
+		unit: word.unit,
+		reward: 30
+	});
+}
 function poolFor(units, includeReview, wrongOnly, wrong) {
 	return WORDS.filter((w) => {
 		if (!units.includes(w.unit)) return false;
@@ -3440,6 +3772,100 @@ function poolFor(units, includeReview, wrongOnly, wrong) {
 		return true;
 	});
 }
+function toBase64(buf) {
+	const bytes = new Uint8Array(buf);
+	let bin = "";
+	const step = 32768;
+	for (let i = 0; i < bytes.length; i += step) bin += String.fromCharCode(...bytes.subarray(i, i + step));
+	return btoa(bin);
+}
+function pickMime() {
+	if (typeof MediaRecorder === "undefined") return "";
+	return [
+		"audio/webm;codecs=opus",
+		"audio/webm",
+		"audio/mp4",
+		"audio/ogg"
+	].find((item) => MediaRecorder.isTypeSupported(item)) ?? "";
+}
+function recordClip(ms) {
+	let stop = () => {};
+	return {
+		promise: new Promise((resolve) => {
+			if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
+				resolve({ error: "unsupported" });
+				return;
+			}
+			navigator.mediaDevices.getUserMedia({ audio: true }).then((stream) => {
+				const mime = pickMime();
+				let rec;
+				try {
+					rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+				} catch {
+					stream.getTracks().forEach((track) => track.stop());
+					resolve({ error: "unsupported" });
+					return;
+				}
+				const chunks = [];
+				const finish = () => {
+					stream.getTracks().forEach((track) => track.stop());
+				};
+				rec.ondataavailable = (event) => {
+					if (event.data.size) chunks.push(event.data);
+				};
+				rec.onerror = () => {
+					finish();
+					resolve({ error: "unsupported" });
+				};
+				rec.onstop = () => {
+					finish();
+					const blob = new Blob(chunks, { type: rec.mimeType || mime || "audio/webm" });
+					if (blob.size < 400) {
+						resolve({ error: "empty" });
+						return;
+					}
+					blob.arrayBuffer().then((buf) => {
+						resolve({
+							base64: toBase64(buf),
+							mime: blob.type || "audio/webm"
+						});
+					});
+				};
+				stop = () => {
+					if (rec.state !== "inactive") rec.stop();
+				};
+				rec.start(200);
+				window.setTimeout(stop, ms);
+			}).catch(() => resolve({ error: "denied" }));
+		}),
+		stop: () => stop()
+	};
+}
+var createSsrRpc = (functionId) => {
+	const url = "/_serverFn/" + functionId;
+	const serverFnMeta = { id: functionId };
+	const fn = async (...args) => {
+		return (await getServerFnById(functionId, { origin: "server" }))(...args);
+	};
+	return Object.assign(fn, {
+		url,
+		serverFnMeta,
+		[TSS_SERVER_FUNCTION]: true
+	});
+};
+var scoreReading = createServerFn({ method: "POST" }).validator((input) => {
+	if (!input || typeof input.audioBase64 !== "string" || input.audioBase64.length < 8 || input.audioBase64.length > 8e5) throw new Error("bad audio");
+	const mime = typeof input.mime === "string" && input.mime.startsWith("audio/") ? input.mime.split(";")[0] : "audio/webm";
+	const target = String(input.target ?? "").slice(0, 180);
+	if (!target) throw new Error("bad target");
+	return {
+		audioBase64: input.audioBase64,
+		mime,
+		target,
+		keyterm: String(input.keyterm ?? target).slice(0, 50),
+		locale: input.locale === "en" ? "en" : "zh"
+	};
+}).handler(createSsrRpc("20082f6f5575490a382bc761547835a90d09a0d4f0e79030202225a77752b6fe"));
 var PLANT_INFO = {
 	sun: {
 		name: "日芽",
@@ -3839,7 +4265,7 @@ function explode(sim, p, events) {
 	p.alive = false;
 	sim.shake = Math.max(sim.shake, .45);
 	burstSparks(sim, cx, cy, "#e25b4a", 18);
-	addFloat(sim, cx, cy, "爆！", "#c94b46");
+	addFloat(sim, cx, cy, t("floatBoom"), "#c94b46");
 	events.push("boom");
 }
 function launch(sim) {
@@ -3863,12 +4289,10 @@ function launch(sim) {
 }
 function forceWave(sim) {
 	if (sim.over || !sim.waiting) return false;
-	if (sim.wave > 0) sim.sun += 25;
-	else sim.sun += 15;
 	return launch(sim);
 }
 function tryPlace(sim, type, row, col) {
-	if (sim.over) return "bad";
+	if (sim.over || type === "sun") return "bad";
 	if (row < 0 || col < 0 || row >= 5 || col >= 9) return "bad";
 	const info = PLANT_INFO[type];
 	if (sim.stage < info.unlock) return "locked";
@@ -3878,7 +4302,7 @@ function tryPlace(sim, type, row, col) {
 	sim.sun -= info.cost;
 	sim.recharge[type] = info.recharge;
 	const fuse = type === "burst" ? .85 : 0;
-	const cd = type === "sun" ? 5 : SHOOT[type] ? .35 : 0;
+	const cd = SHOOT[type] ? .35 : 0;
 	sim.plants.push({
 		id: nid(sim),
 		type,
@@ -3964,43 +4388,11 @@ function stepSim(sim, dt) {
 			spawnEnemy(sim, s.type, s.row);
 		}
 	}
-	sim.sky -= dt;
-	if (sim.sky <= 0) {
-		sim.sky = 8 + Math.random() * 3.5;
-		const landRow = Math.floor(Math.random() * 5);
-		sim.drops.push({
-			id: nid(sim),
-			x: .4 + Math.random() * 8.2,
-			y: -.4,
-			vy: .85,
-			land: landRow + .42,
-			value: 25,
-			life: 8,
-			alive: true
-		});
-	}
 	for (const p of sim.plants) {
 		if (!p.alive) continue;
 		if (p.type === "burst") {
 			p.fuse -= dt;
 			if (p.fuse <= 0) explode(sim, p, events);
-			continue;
-		}
-		if (p.type === "sun") {
-			p.cd -= dt;
-			if (p.cd <= 0) {
-				p.cd = 8.5;
-				sim.drops.push({
-					id: nid(sim),
-					x: p.col + .55,
-					y: p.row + .35,
-					vy: 0,
-					land: p.row + .35,
-					value: 25,
-					life: 7.5,
-					alive: true
-				});
-			}
 			continue;
 		}
 		const shot = SHOOT[p.type];
@@ -4135,7 +4527,7 @@ function leak(sim, e, events) {
 	if (sim.over) return;
 	sim.hearts -= 1;
 	sim.shake = Math.max(sim.shake, .5);
-	addFloat(sim, .2, e.row + .4, "漏了", "#c94b46");
+	addFloat(sim, .2, e.row + .4, t("floatLeak"), "#c94b46");
 	events.push("leak");
 	if (sim.hearts <= 0) {
 		sim.hearts = 0;
@@ -4189,16 +4581,50 @@ function playCue(kind) {
 		setTimeout(() => tone(220, .22, "triangle", .05), 160);
 	}
 }
-function speak(text) {
+var voice = null;
+var voiceToken = 0;
+function speakFallback(text, accent) {
 	if (typeof window === "undefined" || !window.speechSynthesis) return;
 	const u = new SpeechSynthesisUtterance(text);
-	u.lang = "en-US";
+	u.lang = accent === 1 ? "en-GB" : "en-US";
 	u.rate = .9;
 	window.speechSynthesis.cancel();
 	window.speechSynthesis.speak(u);
 }
+/** Dictionary recordings cover words and short phrases, not full sentences. */
+function useDictionaryVoice(text) {
+	if (text.length > 48) return false;
+	return !/[.?!]/.test(text);
+}
+function speak(text, accent = 2) {
+	const q = text.trim();
+	if (!q || typeof window === "undefined") return;
+	const mine = ++voiceToken;
+	if (!useDictionaryVoice(q)) {
+		speakFallback(q, accent);
+		return;
+	}
+	const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(q)}&type=${accent}`;
+	if (!voice) voice = new Audio();
+	const clip = voice;
+	let handed = false;
+	const fail = () => {
+		if (handed || mine !== voiceToken) return;
+		handed = true;
+		speakFallback(q, accent);
+	};
+	clip.onerror = fail;
+	clip.src = url;
+	clip.play().catch(fail);
+}
+var PLANT_LABEL = {
+	pea: "plantPea",
+	nut: "plantNut",
+	frost: "plantFrost",
+	twin: "plantTwin",
+	burst: "plantBurst"
+};
 var ORDER = [
-	"sun",
 	"pea",
 	"nut",
 	"frost",
@@ -4237,6 +4663,7 @@ function loadImages() {
 	return map;
 }
 function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
+	const locale = useLocale();
 	const canvasRef = (0, import_react.useRef)(null);
 	const simRef = (0, import_react.useRef)(null);
 	if (!simRef.current) simRef.current = createSim(stage);
@@ -4269,17 +4696,33 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 	const [phase, setPhase] = (0, import_react.useState)("ask");
 	const [picked, setPicked] = (0, import_react.useState)(null);
 	const [spell, setSpell] = (0, import_react.useState)("");
+	const [left, setLeft] = (0, import_react.useState)(5);
+	const [noteLeft, setNoteLeft] = (0, import_react.useState)(5);
+	const [voice, setVoice] = (0, import_react.useState)(null);
 	const [run, setRun] = (0, import_react.useState)({
 		asked: 0,
-		right: 0
+		right: 0,
+		wrongs: []
 	});
 	const closeTimer = (0, import_react.useRef)(0);
+	const settledRef = (0, import_react.useRef)(false);
+	const deadlineRef = (0, import_react.useRef)(0);
+	const noteEndRef = (0, import_react.useRef)(0);
+	const phaseRef = (0, import_react.useRef)(phase);
+	const voiceRef = (0, import_react.useRef)(null);
+	const quizTickRef = (0, import_react.useRef)(() => {});
+	phaseRef.current = phase;
+	voiceRef.current = voice;
 	(0, import_react.useEffect)(() => {
 		toolRef.current = tool;
 	}, [tool]);
 	(0, import_react.useEffect)(() => {
-		pausedRef.current = paused || quiz !== null;
-	}, [paused, quiz]);
+		pausedRef.current = paused || quiz !== null || voice !== null;
+	}, [
+		paused,
+		quiz,
+		voice
+	]);
 	(0, import_react.useEffect)(() => {
 		reduceRef.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 		const canvas = canvasRef.current;
@@ -4306,6 +4749,7 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 				}
 			} else acc = 0;
 			draw(canvas, sim, images, layoutRef.current, hoverRef.current, toolRef.current, now / 1e3, reduceRef.current);
+			quizTickRef.current(now);
 			frames += 1;
 			const key = `${sim.sun}|${sim.hearts}|${sim.wave}|${sim.waiting ? 1 : 0}|${Math.ceil(sim.prep)}|${sim.over ?? ""}`;
 			if (key !== lastSnap || frames % 8 === 0) {
@@ -4344,18 +4788,55 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 	openQuizRef.current = () => {
 		openQuiz();
 	};
-	function openQuiz() {
+	function present(q) {
 		const sim = simRef.current;
-		if (!sim || sim.over || quizRef.current) return;
+		if (!sim || sim.over || quizRef.current || voiceRef.current) return;
 		pausedRef.current = true;
-		const q = makeQuestion(stage, pool, all, recentRef.current);
-		recentRef.current = [...recentRef.current, q.wordKey].slice(-12);
+		settledRef.current = false;
+		deadlineRef.current = performance.now() + 5e3;
+		setLeft(5);
 		quizRef.current = q;
 		setQuiz(q);
 		setPhase("ask");
 		setPicked(null);
 		setSpell("");
 		if (q.kind === "mc" && q.pos !== "语法") speak(q.speak);
+	}
+	function openQuiz() {
+		const sim = simRef.current;
+		if (!sim || sim.over || quizRef.current || voiceRef.current) return;
+		const q = makeQuestion(stage, pool, all, recentRef.current);
+		recentRef.current = [...recentRef.current, q.wordKey].slice(-12);
+		present(q);
+	}
+	function openCloze() {
+		const sim = simRef.current;
+		if (!sim || sim.over || quizRef.current || voiceRef.current) return;
+		const q = makeWordCloze(pool, all, recentRef.current);
+		if (!q) return;
+		recentRef.current = [...recentRef.current, q.wordKey].slice(-12);
+		present(q);
+	}
+	function beginVoice(kind) {
+		const sim = simRef.current;
+		if (!sim || sim.over || quizRef.current || voiceRef.current) return;
+		const news = pool.filter((word) => !word.review);
+		const src = news.length ? news : pool;
+		if (!src.length) return;
+		const word = src[Math.floor(Math.random() * src.length)];
+		const target = kind === "word" ? word.en : spokenLine(word.en, word.pos).full;
+		const next = {
+			token: performance.now(),
+			kind,
+			target,
+			gloss: `${word.cn}`,
+			word: word.en,
+			left: 5,
+			status: "rec"
+		};
+		voiceRef.current = next;
+		pausedRef.current = true;
+		setVoice(next);
 	}
 	const quizRef = (0, import_react.useRef)(null);
 	(0, import_react.useEffect)(() => {
@@ -4380,6 +4861,8 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 		canvas.dataset.bound = "1";
 	}, []);
 	function finishQuiz(correct, q) {
+		if (settledRef.current) return;
+		settledRef.current = true;
 		onAnswer({
 			key: q.wordKey,
 			en: q.en,
@@ -4391,7 +4874,12 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 		});
 		setRun((r) => ({
 			asked: r.asked + 1,
-			right: r.right + (correct ? 1 : 0)
+			right: r.right + (correct ? 1 : 0),
+			wrongs: correct ? r.wrongs : [...r.wrongs, {
+				en: q.en,
+				cn: q.pos === "语法" ? q.explain : q.cn,
+				pos: q.pos
+			}].slice(-8)
 		}));
 		const sim = simRef.current;
 		if (!sim) return;
@@ -4404,6 +4892,8 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 		} else {
 			playCue("bad");
 			speak(q.speak);
+			noteEndRef.current = performance.now() + 5e3;
+			setNoteLeft(5);
 			setPhase("wrong");
 		}
 	}
@@ -4413,8 +4903,137 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 		quizRef.current = null;
 		setQuiz(null);
 		setPhase("ask");
-		if (!paused) pausedRef.current = false;
+		if (!paused && !voiceRef.current) pausedRef.current = false;
 	}
+	quizTickRef.current = (now) => {
+		const q = quizRef.current;
+		if (!q) return;
+		if (phaseRef.current === "ask") {
+			const remain = Math.max(0, (deadlineRef.current - now) / 1e3);
+			setLeft((prev) => Math.abs(prev - remain) >= .2 ? remain : prev);
+			if (remain <= 0 && !settledRef.current) finishQuiz(false, q);
+			return;
+		}
+		if (phaseRef.current === "wrong" && noteEndRef.current) {
+			const remain = Math.max(0, (noteEndRef.current - now) / 1e3);
+			setNoteLeft((prev) => Math.abs(prev - remain) >= .2 ? remain : prev);
+			if (remain <= 0) closeQuiz();
+		}
+	};
+	(0, import_react.useEffect)(() => {
+		if (!quiz || phase !== "ask") return;
+		const id = window.setInterval(() => {
+			const remain = Math.max(0, (deadlineRef.current - performance.now()) / 1e3);
+			setLeft(remain);
+			const q = quizRef.current;
+			if (remain <= 0 && phaseRef.current === "ask" && q && !settledRef.current) finishQuiz(false, q);
+		}, 100);
+		return () => window.clearInterval(id);
+	}, [quiz, phase]);
+	(0, import_react.useEffect)(() => {
+		if (!quiz || phase !== "wrong") return;
+		const end = performance.now() + 5e3;
+		setNoteLeft(5);
+		const id = window.setInterval(() => {
+			const remain = Math.max(0, (end - performance.now()) / 1e3);
+			setNoteLeft(remain);
+			if (remain <= 0) closeQuiz();
+		}, 100);
+		return () => window.clearInterval(id);
+	}, [quiz, phase]);
+	(0, import_react.useEffect)(() => {
+		if (!voice || voice.status !== "rec") return;
+		const token = voice.token;
+		const target = voice.target;
+		const word = voice.word;
+		const started = performance.now();
+		const clip = recordClip(5e3);
+		const tick = window.setInterval(() => {
+			const remain = Math.max(0, 5 - (performance.now() - started) / 1e3);
+			setVoice((current) => current && current.token === token && current.status === "rec" ? {
+				...current,
+				left: remain
+			} : current);
+		}, 100);
+		let cancel = false;
+		clip.promise.then(async (result) => {
+			if (cancel || voiceRef.current?.token !== token) return;
+			window.clearInterval(tick);
+			if ("error" in result) {
+				const note = result.error === "empty" ? t("quiet") : t("micNeed");
+				setVoice((current) => current && current.token === token ? {
+					...current,
+					status: "err",
+					note,
+					left: 0
+				} : current);
+				return;
+			}
+			setVoice((current) => current && current.token === token ? {
+				...current,
+				status: "score",
+				left: 0
+			} : current);
+			try {
+				const scored = await scoreReading({ data: {
+					audioBase64: result.base64,
+					mime: result.mime,
+					target,
+					keyterm: word,
+					locale: getLocale()
+				} });
+				if (cancel || voiceRef.current?.token !== token) return;
+				if (!scored.ok) {
+					setVoice((current) => current && current.token === token ? {
+						...current,
+						status: "err",
+						note: t("aiDown")
+					} : current);
+					return;
+				}
+				const sim = simRef.current;
+				if (sim && scored.sun > 0) {
+					addSun(sim, scored.sun, 1, .2);
+					playCue("ok");
+					setHud(snap(sim));
+				} else playCue("bad");
+				setVoice((current) => current && current.token === token ? {
+					...current,
+					status: "done",
+					score: scored.score,
+					sun: scored.sun,
+					heard: scored.heard,
+					note: scored.note
+				} : current);
+			} catch {
+				if (!cancel) setVoice((current) => current && current.token === token ? {
+					...current,
+					status: "err",
+					note: t("aiDown")
+				} : current);
+			}
+		});
+		return () => {
+			cancel = true;
+			clip.stop();
+			window.clearInterval(tick);
+		};
+	}, [voice?.token]);
+	(0, import_react.useEffect)(() => {
+		if (!voice || voice.status !== "done" && voice.status !== "err") return;
+		const token = voice.token;
+		const id = window.setTimeout(() => {
+			if (voiceRef.current?.token !== token) return;
+			voiceRef.current = null;
+			setVoice(null);
+			if (!paused && !quizRef.current) pausedRef.current = false;
+		}, 2200);
+		return () => window.clearTimeout(id);
+	}, [
+		voice?.token,
+		voice?.status,
+		paused
+	]);
 	function choose(id) {
 		if (!quiz || quiz.kind !== "mc" || phase !== "ask") return;
 		setPicked(id);
@@ -4427,7 +5046,7 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 	function onPointer(kind, clientX, clientY) {
 		const canvas = canvasRef.current;
 		const sim = simRef.current;
-		if (!canvas || !sim || quiz || paused || sim.over) return;
+		if (!canvas || !sim || quiz || voice || paused || sim.over) return;
 		const rect = canvas.getBoundingClientRect();
 		const px = clientX - rect.left;
 		const py = clientY - rect.top;
@@ -4460,13 +5079,15 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 		if (result === "ok") {
 			playCue("plant");
 			setHud(snap(sim));
-		} else if (result === "sun") addFloat(sim, col + .5, row + .3, "阳光不够", "#c94b46");
-		else if (result === "cooldown") addFloat(sim, col + .5, row + .3, "冷却中", "#8a5a10");
-		else if (result === "occupied") addFloat(sim, col + .5, row + .3, "这里有植物", "#243028");
-		else if (result === "locked") addFloat(sim, col + .5, row + .3, "后面的园子解锁", "#243028");
+		} else if (result === "sun") addFloat(sim, col + .5, row + .3, t("floatSun"), "#c94b46");
+		else if (result === "cooldown") addFloat(sim, col + .5, row + .3, t("floatCool"), "#8a5a10");
+		else if (result === "occupied") addFloat(sim, col + .5, row + .3, t("floatTaken"), "#243028");
+		else if (result === "locked") addFloat(sim, col + .5, row + .3, t("floatLocked"), "#243028");
 	}
-	const stageName = stage === 1 ? "晨读园" : stage === 2 ? "午练园" : "夜闯园";
+	const stageName = t(stage === 1 ? "stage1" : stage === 2 ? "stage2" : "stage3");
 	const rewardLabel = stage === 3 ? "+40" : "+25";
+	const note = quiz && quiz.pos === "语法" && locale === "en" ? clozeExplainEn(quiz.prompt) ?? quiz.explain : quiz?.explain;
+	const quizSub = !quiz ? "" : quiz.wordKey.startsWith("cloze|") ? `${t("clozeSub")} · Unit ${quiz.unit}` : quiz.pos === "语法" ? `Unit ${quiz.unit} · ${t("grammar")}` : quiz.kind === "spell" ? `${quiz.pos} · Unit ${quiz.unit} · ${t("typeEn")}` : quiz.sub;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "fixed inset-0 z-10 flex flex-col bg-meadow-deep text-cream",
 		onPointerDown: unlockSound,
@@ -4486,7 +5107,7 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "flex items-center gap-1",
-						"aria-label": `还剩 ${hud.hearts} 点家园`,
+						"aria-label": t("hearts", { n: hud.hearts }),
 						children: Array.from({ length: 5 }, (_, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, {
 							className: `size-4 ${i < hud.hearts ? "fill-berry text-berry" : "text-cream/30"}`,
 							"aria-hidden": true
@@ -4499,7 +5120,10 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 							children: stageName
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "text-cream/80",
-							children: [hud.wave === 0 ? "准备" : `第 ${hud.wave} / ${hud.waveCount} 波`, hud.waiting && hud.wave > 0 ? ` · ${Math.ceil(hud.prep)} 秒` : ""]
+							children: [hud.wave === 0 ? t("prep") : t("wave", {
+								n: hud.wave,
+								total: hud.waveCount
+							}), hud.waiting && hud.wave > 0 ? ` · ${t("secs", { n: Math.ceil(hud.prep) })}` : ""]
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -4509,9 +5133,10 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 							setPaused(true);
 							pausedRef.current = true;
 						},
-						"aria-label": "暂停",
+						"aria-label": t("pause"),
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "size-5" })
-					})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LocaleSwitch, {})
 				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -4536,7 +5161,7 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 							setHud(snap(sim));
 						}
 					},
-					children: hud.wave === 0 ? "开始出波 +15" : "提前出波 +25"
+					children: hud.wave === 0 ? t("startWave") : t("rushWave")
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -4549,7 +5174,7 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 							plant: null,
 							shovel: true
 						}),
-						"aria-label": "铲子，铲掉植物",
+						"aria-label": t("shovel"),
 						"aria-pressed": tool.shovel,
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shovel, { className: "size-5" })
 					}),
@@ -4582,7 +5207,7 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "absolute bottom-5 left-1.5 text-xs font-bold",
-										children: info.name
+										children: t(PLANT_LABEL[type])
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: `absolute bottom-1 left-1.5 text-[10px] font-bold ${on ? "text-gold-deep" : "text-gold"}`,
@@ -4594,7 +5219,7 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 									}),
 									locked && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "absolute inset-0 grid place-items-center bg-ink/55 text-xs",
-										children: "未解锁"
+										children: t("locked")
 									})
 								]
 							}, type);
@@ -4607,7 +5232,7 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 							unlockSound();
 							openQuiz();
 						},
-						children: ["答题", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						children: [t("answer"), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							className: "block text-xs font-semibold",
 							children: rewardLabel
 						})]
@@ -4615,8 +5240,40 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "px-3 pt-1 pb-3 text-center text-xs text-cream/75",
-				children: "先点卡片再点草坪。日芽产阳光，豆荚打本行，栗壳挡路。答对才有阳光，答错要看讲解。"
+				className: "px-3 pt-1 text-center text-xs text-cream/75",
+				children: t("hint")
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "grid grid-cols-3 gap-2 px-2 pt-2 pb-3",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						className: "min-h-11 rounded-2xl bg-cream/15 text-sm font-bold text-cream",
+						onClick: () => {
+							unlockSound();
+							beginVoice("word");
+						},
+						children: t("readWord")
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						className: "min-h-11 rounded-2xl bg-cream/15 text-sm font-bold text-cream",
+						onClick: () => {
+							unlockSound();
+							beginVoice("line");
+						},
+						children: t("readLine")
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						className: "min-h-11 rounded-2xl bg-gold text-sm font-bold text-ink",
+						onClick: () => {
+							unlockSound();
+							openCloze();
+						},
+						children: t("clozeBtn")
+					})
+				]
 			}),
 			quiz && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "absolute inset-0 z-20 flex items-end justify-center bg-ink/55 p-3 sm:items-center",
@@ -4627,17 +5284,30 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 							className: "mb-2 flex items-center justify-between gap-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-sm text-muted",
-								children: quiz.sub
+								children: quizSub
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								className: "inline-flex min-h-11 items-center gap-1 rounded-full bg-leaf px-3 text-sm font-bold text-meadow",
 								onClick: () => speak(quiz.speak),
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "size-4" }), "听发音"]
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "size-4" }), t("listen")]
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "font-display text-3xl leading-tight font-bold text-balance",
 							children: quiz.prompt
+						}),
+						phase === "ask" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mt-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "h-1.5 overflow-hidden rounded-full bg-line",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "h-full rounded-full bg-gold",
+									style: { width: `${Math.max(0, left / 5 * 100)}%` }
+								})
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-1 text-xs font-bold text-muted",
+								children: t("answerLimit", { n: Math.ceil(left) })
+							})]
 						}),
 						quiz.kind === "mc" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2",
@@ -4667,7 +5337,7 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 								value: spell,
 								disabled: phase !== "ask",
 								onChange: (e) => setSpell(e.target.value),
-								placeholder: "输入英文",
+								placeholder: t("placeholder"),
 								className: "min-h-12 flex-1 rounded-2xl border border-line bg-cream-2 px-3 text-lg outline-none focus:border-meadow",
 								autoCapitalize: "off",
 								autoCorrect: "off",
@@ -4676,7 +5346,7 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 								type: "submit",
 								disabled: phase !== "ask",
 								className: "min-h-12 rounded-2xl bg-meadow px-4 font-bold text-cream",
-								children: "确认"
+								children: t("confirm")
 							})]
 						}),
 						phase === "wrong" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -4684,23 +5354,104 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 									className: "font-bold text-berry",
-									children: "这题没有阳光"
+									children: t("noSun")
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 									className: "mt-1 text-base",
-									children: quiz.explain
+									children: note
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "mt-2 text-sm text-muted",
+									children: t("remember")
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									className: "mt-3 min-h-11 w-full rounded-full bg-ink font-bold text-cream",
 									onClick: closeQuiz,
-									children: "听懂了，继续守园"
+									children: [
+										t("gotIt"),
+										" · ",
+										t("autoClose", { n: Math.ceil(noteLeft) })
+									]
 								})
 							]
 						}),
-						phase === "right" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+						phase === "right" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "mt-3 font-bold text-meadow",
-							children: ["答对了，阳光 +", quiz.reward]
+							children: t("right", { n: quiz.reward })
+						})
+					]
+				})
+			}),
+			voice && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "absolute inset-0 z-20 flex items-end justify-center bg-ink/55 p-3 sm:items-center",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "w-full max-w-lg rounded-3xl bg-cream p-4 text-ink shadow-xl",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-sm text-muted",
+							children: voice.kind === "word" ? t("readWord") : t("readLine")
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-1 font-display text-3xl leading-tight font-bold text-balance",
+							children: voice.target
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-1 text-sm text-muted",
+							children: voice.gloss
+						}),
+						voice.status === "rec" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mt-3",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "h-1.5 overflow-hidden rounded-full bg-line",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "h-full rounded-full bg-berry",
+										style: { width: `${Math.max(0, voice.left / 5 * 100)}%` }
+									})
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+									className: "mt-1 text-sm font-bold text-berry",
+									children: [
+										t("rec"),
+										" · ",
+										Math.ceil(voice.left),
+										"s"
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "mt-2 text-xs text-muted",
+									children: t("ladder")
+								})
+							]
+						}),
+						voice.status === "score" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-3 font-bold text-meadow",
+							children: t("scoring")
+						}),
+						voice.status === "done" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mt-3",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "font-bold text-meadow",
+									children: (voice.sun ?? 0) > 0 ? t("scoreLine", {
+										score: voice.score ?? 0,
+										sun: voice.sun ?? 0
+									}) : t("noSunVoice", { score: voice.score ?? 0 })
+								}),
+								voice.heard ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "mt-1 text-sm text-muted",
+									children: t("heard", { text: voice.heard })
+								}) : null,
+								voice.note ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "mt-1 text-sm",
+									children: voice.note
+								}) : null
+							]
+						}),
+						voice.status === "err" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-3 font-bold text-berry",
+							children: voice.note
 						})
 					]
 				})
@@ -4712,14 +5463,14 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 							className: "font-display text-3xl font-bold",
-							children: "暂停"
+							children: t("pauseTitle")
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("ul", {
 							className: "mt-3 space-y-1 text-sm text-muted",
 							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: "墨虫普通，跳虫很快，壳虫很厚。" }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: "每行一把割草机，用过就没了。" }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: "家园被突破 5 次就失败。" })
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: t("tip1") }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: t("tip2") }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: t("tip3") })
 							]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -4729,13 +5480,13 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 								setPaused(false);
 								pausedRef.current = quizRef.current !== null;
 							},
-							children: "继续"
+							children: t("resume")
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							className: "mt-2 min-h-11 w-full rounded-full text-muted",
 							onClick: onExit,
-							children: "回草坪"
+							children: t("home")
 						})
 					]
 				})
@@ -4747,34 +5498,49 @@ function LawnBattle({ stage, pool, all, onAnswer, onWin, onExit }) {
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 							className: "font-display text-3xl font-bold",
-							children: hud.over === "win" ? "草坪守住了" : "墨虫进家了"
+							children: hud.over === "win" ? t("win") : t("lose")
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "mt-2 text-muted",
-							children: [
-								"这一局答对 ",
-								run.right,
-								" / ",
-								run.asked || 0,
-								run.asked ? `（${Math.round(run.right / run.asked * 100)}%）` : "",
-								"，消灭 ",
-								hud.kills,
-								" 只。"
-							]
+							children: t("runLine", {
+								right: run.right,
+								asked: run.asked || 0,
+								pct: run.asked ? ` (${Math.round(run.right / run.asked * 100)}%)` : "",
+								kills: hud.kills
+							})
 						}),
 						hud.over === "win" && stage < 3 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "mt-2 text-meadow",
-							children: "下一座园子已经打开。"
+							children: t("nextOpen")
 						}),
 						hud.over === "lose" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "mt-2",
-							children: "错题记在本子上了，再守一次会更容易。"
+							children: t("tryAgain")
+						}),
+						run.wrongs.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mt-3 max-h-40 overflow-y-auto rounded-2xl bg-cream-2 p-3 text-sm",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mb-1 font-bold text-berry",
+								children: t("weak")
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+								className: "space-y-1",
+								children: run.wrongs.map((w, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+									className: "flex justify-between gap-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "font-bold",
+										children: w.en
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-muted",
+										children: w.cn
+									})]
+								}, i))
+							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							className: "mt-4 min-h-11 w-full rounded-full bg-gold font-bold text-ink",
 							onClick: onExit,
-							children: "回草坪"
+							children: t("home")
 						})
 					]
 				})
@@ -5022,27 +5788,13 @@ function applyAnswer(save, item) {
 		correct: save.correct + (item.correct ? 1 : 0)
 	};
 }
-var STAGES = [
-	{
-		id: 1,
-		name: "晨读园",
-		ask: "看英文，选中文",
-		note: "五行草坪，从容起步"
-	},
-	{
-		id: 2,
-		name: "午练园",
-		ask: "看中文，选英文",
-		note: "跳虫和壳虫会来"
-	},
-	{
-		id: 3,
-		name: "夜闯园",
-		ask: "拼写，外加语法",
-		note: "双荚、爆莓，最后是墨团"
-	}
+var STAGE_IDS = [
+	1,
+	2,
+	3
 ];
 function Home() {
+	const locale = useLocale();
 	const [save, setSave] = (0, import_react.useState)(null);
 	const [ready, setReady] = (0, import_react.useState)(false);
 	const [stage, setStage] = (0, import_react.useState)(1);
@@ -5079,6 +5831,12 @@ function Home() {
 		data.wrong
 	]);
 	const wrongList = Object.entries(data.wrong).sort((a, b) => b[1].miss - a[1].miss || a[1].unit - b[1].unit);
+	const stages = STAGE_IDS.map((id) => ({
+		id,
+		name: t(id === 1 ? "stage1" : id === 2 ? "stage2" : "stage3"),
+		ask: t(id === 1 ? "stage1ask" : id === 2 ? "stage2ask" : "stage3ask"),
+		note: t(id === 1 ? "stage1note" : id === 2 ? "stage2note" : "stage3note")
+	}));
 	function patch(partial) {
 		setSave((prev) => ({
 			...prev ?? data,
@@ -5106,31 +5864,51 @@ function Home() {
 		}),
 		onExit: () => setBattle(null)
 	});
+	const todayLine = data.today.answered ? t("todayScore", { score: `${data.today.correct}/${data.today.answered}` }) : t("todayNone");
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
 		className: "min-h-dvh bg-meadow-deep text-ink",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
 			className: "px-5 pt-7 pb-5 text-cream",
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "text-sm font-bold tracking-wide text-gold",
-					children: "人教版 · 七年级下册"
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center justify-between gap-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-sm font-bold tracking-wide text-gold",
+						children: t("book")
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LocaleSwitch, {})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 					className: "mt-1 font-display text-5xl font-bold text-cream",
-					children: "词芽草坪"
+					children: t("appTitle")
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "mt-1 text-sm font-medium tracking-wide text-gold/90",
+					children: "Rose · Arrow · Bamboo Acre"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "mt-2 max-w-xl text-base text-leaf",
-					children: "五行草坪，六种词芽。墨虫从右边来，答对课本单词，阳光才会落下。"
+					children: t("tagline")
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 					className: "mt-3 text-sm text-cream/75",
 					children: [
-						"今天 ",
-						data.today.answered ? `${data.today.correct}/${data.today.answered}` : "还没答题",
-						data.answered > 0 ? ` · 累计正确 ${Math.round(data.correct / data.answered * 100)}%` : "",
-						data.wins > 0 ? ` · 守住 ${data.wins} 次` : ""
+						todayLine,
+						data.answered > 0 ? ` · ${t("totalAcc", { n: Math.round(data.correct / data.answered * 100) })}` : "",
+						data.wins > 0 ? ` · ${t("wins", { n: data.wins })}` : ""
 					]
+				}),
+				data.today.answered > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "mt-2 max-w-xs",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "h-1.5 overflow-hidden rounded-full bg-cream/20",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "h-full rounded-full bg-gold",
+							style: { width: `${Math.min(100, data.today.answered / 15 * 100)}%` }
+						})
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "mt-1 text-xs text-cream/60",
+						children: t("goal", { n: data.today.answered })
+					})]
 				})
 			]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
@@ -5140,17 +5918,17 @@ function Home() {
 					className: "mb-4 flex items-center justify-between",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 						className: "font-display text-3xl font-bold",
-						children: "错题本"
+						children: t("wrongBook")
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
 						className: "min-h-11 rounded-full px-3 text-sm font-bold text-meadow",
 						onClick: () => setScreen("home"),
-						children: "返回"
+						children: t("back")
 					})]
 				}),
 				wrongList.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "rounded-2xl bg-leaf p-4 text-meadow",
-					children: "还没有错题。去草坪答错的词会留在这里，答对两次就划掉。"
+					children: t("wrongEmpty")
 				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
 					className: "space-y-2",
 					children: wrongList.map(([key, item]) => {
@@ -5170,9 +5948,8 @@ function Home() {
 										item.unit,
 										" · ",
 										item.pos,
-										" · 错过 ",
-										item.miss,
-										" 次"
+										" · ",
+										t("missed", { n: item.miss })
 									]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -5181,7 +5958,7 @@ function Home() {
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "mt-1 block text-sm text-muted",
-									children: open ? item.cn : "点开看英文，并听读音"
+									children: open ? item.cn : t("flipHint")
 								})
 							]
 						}) }, key);
@@ -5192,7 +5969,6 @@ function Home() {
 					className: "mt-4 min-h-12 w-full rounded-full bg-meadow font-bold text-cream",
 					onClick: () => {
 						const units = [...new Set(wrongList.map(([, item]) => item.unit))].sort((a, b) => a - b);
-						({ ...data });
 						patch({
 							units,
 							wrongOnly: true,
@@ -5206,23 +5982,19 @@ function Home() {
 							pool: nextPool
 						});
 					},
-					children: "用错题再守一园"
+					children: t("reviewBattle")
 				})
 			] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "mb-3 flex items-end justify-between gap-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 						className: "font-display text-2xl font-bold",
-						children: "选单元"
+						children: t("pickUnits")
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						className: "inline-flex min-h-11 items-center gap-1 text-sm font-bold text-meadow",
 						onClick: () => setScreen("review"),
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, { className: "size-4" }),
-							"错题 ",
-							wrongList.length
-						]
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, { className: "size-4" }), t("wrongCount", { n: wrongList.length })]
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -5246,11 +6018,11 @@ function Home() {
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "mt-1 block font-bold",
-									children: unit.title
+									children: locale === "en" ? unit.en : unit.title
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "mt-0.5 block text-xs text-muted",
-									children: [count, " 个新词"]
+									children: t("newWords", { n: count })
 								})
 							]
 						}, unit.id);
@@ -5258,7 +6030,7 @@ function Home() {
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "mt-3 text-sm text-muted",
-					children: UNITS.filter((u) => data.units.includes(u.id)).map((u) => u.grammar).join("  ·  ")
+					children: UNITS.filter((u) => data.units.includes(u.id)).map((u) => locale === "en" ? u.grammarEn : u.grammar).join("  ·  ")
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "mt-3 flex flex-wrap gap-2",
@@ -5268,14 +6040,14 @@ function Home() {
 							"aria-pressed": data.includeReview,
 							onClick: () => patch({ includeReview: !data.includeReview }),
 							className: `min-h-11 rounded-full border px-3 text-sm font-bold ${data.includeReview ? "border-meadow bg-leaf text-meadow" : "border-line bg-cream-2"}`,
-							children: "附带小学已学词"
+							children: t("reviewWords")
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							"aria-pressed": data.wrongOnly,
 							onClick: () => patch({ wrongOnly: !data.wrongOnly }),
 							className: `min-h-11 rounded-full border px-3 text-sm font-bold ${data.wrongOnly ? "border-meadow bg-leaf text-meadow" : "border-line bg-cream-2"}`,
-							children: "只练错题"
+							children: t("wrongOnly")
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
@@ -5287,17 +6059,17 @@ function Home() {
 									speak(sample.en);
 								}
 							},
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "size-4" }), "听一个词"]
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "size-4" }), t("hearOne")]
 						})
 					]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 					className: "mt-6 font-display text-2xl font-bold",
-					children: "选园子"
+					children: t("pickGarden")
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "mt-2 grid gap-2 sm:grid-cols-3",
-					children: STAGES.map((item) => {
+					children: stages.map((item) => {
 						const locked = item.id > data.unlocked;
 						const on = stage === item.id;
 						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
@@ -5333,11 +6105,14 @@ function Home() {
 						});
 					},
 					className: "mt-5 min-h-12 w-full rounded-full bg-gold text-lg font-bold text-ink disabled:opacity-50",
-					children: pool.length < 4 ? "词太少了，再勾一个单元" : `开始${STAGES[stage - 1].name} · ${pool.length} 词`
+					children: pool.length < 4 ? t("needMore") : t("start", {
+						name: stages[stage - 1].name,
+						n: pool.length
+					})
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "mt-3 text-center text-xs text-muted",
-					children: "词表来自你仓库里的《英语七年级下册 · 人教版》词汇表。答错不给阳光，要看讲解。"
+					children: t("source")
 				})
 			] })
 		})]
